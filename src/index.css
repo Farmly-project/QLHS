@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-deepest: #0E1633;
+  --color-navy-portal: #021942;
+  --color-navy-base: #151F4B;
+  --color-navy-glow: #1E2C66;
+  --color-banner-dark: #131D47;
+  --color-pill-blue: #1E4A93;
+  --color-brand-pink: #F48FB1;
+  --color-brand-pink-soft: #F9C5D5;
+  --color-brand-pink-vivid: #E0559A;
+  --color-brand-pink-hong: #FF8CC3;
+  --color-brand-rose-deep: #B8326A;
+  --color-accent-gold: #FACC15;
+  --color-card-attendance-bg: #EBF2FC;
+  --color-card-attendance-border: #DBE7FA;
+  --color-card-leave-bg: #E6F4EA;
+  --color-card-leave-border: #D4EAD9;
+  --color-badge-urgent-bg: #FCE7F3;
+  --color-badge-urgent-text: #BE185D;
+  --color-sidebar-active-bg: #FCE7F3;
+  --color-sidebar-active-text: #831843;
+  --color-text-link: #2563EB;
+  --color-success: #157D3C;
+  --color-on-success: #FFFFFF;
+  --color-warning: #B45309;
+  --color-on-warning: #FFFFFF;
+
+  --color-light-primary: #151F4B;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #DDE1FF;
+  --color-light-on-primary-container: #0D1744;
+  --color-light-secondary: #BE185D;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FCE7F3;
+  --color-light-on-secondary-container: #831843;
+  --color-light-tertiary: #2563EB;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #DBE1FF;
+  --color-light-on-tertiary-container: #00174B;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #F3F5F9;
+  --color-light-on-background: #0F172A;
+  --color-light-surface: #F3F5F9;
+  --color-light-surface-dim: #E2E8F0;
+  --color-light-surface-bright: #FFFFFF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F8FAFC;
+  --color-light-surface-container: #F1F5F9;
+  --color-light-surface-container-high: #E2E8F0;
+  --color-light-surface-container-highest: #CBD5E1;
+  --color-light-on-surface: #0F172A;
+  --color-light-surface-variant: #E2E8F0;
+  --color-light-on-surface-variant: #334155;
+  --color-light-outline: #64748B;
+  --color-light-outline-variant: #E2E8F0;
+  --color-light-inverse-surface: #1E293B;
+  --color-light-inverse-on-surface: #F8FAFC;
+  --color-light-inverse-primary: #BAC4FA;
+
+  --color-dark-primary: #BAC4FA;
+  --color-dark-on-primary: #151F4B;
+  --color-dark-primary-container: #1E2C66;
+  --color-dark-on-primary-container: #DDE1FF;
+  --color-dark-secondary: #F48FB1;
+  --color-dark-on-secondary: #66002D;
+  --color-dark-secondary-container: #831843;
+  --color-dark-on-secondary-container: #FCE7F3;
+  --color-dark-tertiary: #B4C5FF;
+  --color-dark-on-tertiary: #002A78;
+  --color-dark-tertiary-container: #003EA8;
+  --color-dark-on-tertiary-container: #DBE1FF;
+  --color-dark-error: #FFB4AB;
+  --color-dark-on-error: #690005;
+  --color-dark-error-container: #93000A;
+  --color-dark-on-error-container: #FFDAD6;
+  --color-dark-background: #0E1633;
+  --color-dark-on-background: #FFFFFF;
+  --color-dark-surface: #151F4B;
+  --color-dark-surface-dim: #0E1633;
+  --color-dark-surface-bright: #1E2C66;
+  --color-dark-surface-container-lowest: #021942;
+  --color-dark-surface-container-low: #131D47;
+  --color-dark-surface-container: #1E2C66;
+  --color-dark-surface-container-high: #234F9B;
+  --color-dark-surface-container-highest: #2A5BAE;
+  --color-dark-on-surface: #FFFFFF;
+  --color-dark-surface-variant: #1E2C66;
+  --color-dark-on-surface-variant: #CBD5E1;
+  --color-dark-outline: #94A3B8;
+  --color-dark-outline-variant: #334155;
+  --color-dark-inverse-surface: #F8FAFC;
+  --color-dark-inverse-on-surface: #0F172A;
+  --color-dark-inverse-primary: #151F4B;
+
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-headline: "Plus Jakarta Sans", sans-serif;
+  --font-title: "Be Vietnam Pro", sans-serif;
+  --font-body: "Be Vietnam Pro", sans-serif;
+  --font-label: "Be Vietnam Pro", sans-serif;
+  --font-mono: "Fragment Mono", monospace;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
+  --spacing-sidebar-width: 240px;
+  --spacing-topbar-height: 54px;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.washi-tape {
+  position: relative;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+}
+
+.washi-tape::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  width: 56px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.text-display-lg {
+  font-size: 36px;
+  line-height: 40px;
+  letter-spacing: -0.5px;
+  font-weight: 700;
+}
+
+.text-display-lg-mobile {
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: -0.25px;
+  font-weight: 700;
+}
+
+.text-headline-lg {
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: -0.2px;
+  font-weight: 700;
+}
+
+.text-headline-md {
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: -0.1px;
+  font-weight: 700;
+}
+
+.text-title-lg {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 700;
+}
+
+.text-title-md {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 700;
+}
+
+.text-body-md {
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 400;
+}
+
+.text-body-sm {
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+}
+
+.text-label-lg {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.text-label-sm {
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.text-mono-sm {
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+}

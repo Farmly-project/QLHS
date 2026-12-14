@@ -1,0 +1,767 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nhắc hạn &amp; Lịch tuân thủ — D2D Factory &amp; Xưởng Xanh</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cdddff1a03c841d1===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-deepest': '#0E1633',
+        'navy-portal': '#021942',
+        'navy-base': '#151F4B',
+        'navy-glow': '#1E2C66',
+        'banner-dark': '#131D47',
+        'pill-blue': '#1E4A93',
+        'brand-pink': '#F48FB1',
+        'brand-pink-soft': '#F9C5D5',
+        'brand-pink-vivid': '#E0559A',
+        'brand-pink-hong': '#FF8CC3',
+        'brand-rose-deep': '#B8326A',
+        'accent-gold': '#FACC15',
+        'card-attendance-bg': '#EBF2FC',
+        'card-attendance-border': '#DBE7FA',
+        'card-leave-bg': '#E6F4EA',
+        'card-leave-border': '#D4EAD9',
+        'badge-urgent-bg': '#FCE7F3',
+        'badge-urgent-text': '#BE185D',
+        'sidebar-active-bg': '#FCE7F3',
+        'sidebar-active-text': '#831843',
+        'text-link': '#2563EB',
+        'success': '#157D3C',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#151F4B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DDE1FF',
+        'light-on-primary-container': '#0D1744',
+        'light-secondary': '#BE185D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FCE7F3',
+        'light-on-secondary-container': '#831843',
+        'light-tertiary': '#2563EB',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#DBE1FF',
+        'light-on-tertiary-container': '#00174B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F3F5F9',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F3F5F9',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#334155',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#1E293B',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#BAC4FA',
+        'dark-primary': '#BAC4FA',
+        'dark-on-primary': '#151F4B',
+        'dark-primary-container': '#1E2C66',
+        'dark-on-primary-container': '#DDE1FF',
+        'dark-secondary': '#F48FB1',
+        'dark-on-secondary': '#66002D',
+        'dark-secondary-container': '#831843',
+        'dark-on-secondary-container': '#FCE7F3',
+        'dark-tertiary': '#B4C5FF',
+        'dark-on-tertiary': '#002A78',
+        'dark-tertiary-container': '#003EA8',
+        'dark-on-tertiary-container': '#DBE1FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0E1633',
+        'dark-on-background': '#FFFFFF',
+        'dark-surface': '#151F4B',
+        'dark-surface-dim': '#0E1633',
+        'dark-surface-bright': '#1E2C66',
+        'dark-surface-container-lowest': '#021942',
+        'dark-surface-container-low': '#131D47',
+        'dark-surface-container': '#1E2C66',
+        'dark-surface-container-high': '#234F9B',
+        'dark-surface-container-highest': '#2A5BAE',
+        'dark-on-surface': '#FFFFFF',
+        'dark-surface-variant': '#1E2C66',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#151F4B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+        'sidebar-width': '240px',
+        'topbar-height': '54px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-lift': '200ms',
+        'drawer-enter': '250ms',
+        'drawer-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+        'drawer-enter': '0ms',
+        'drawer-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Topbar (Shell parity) -->
+    <header class="sticky top-0 z-30 min-h-topbar-height bg-navy-deepest text-dark-on-surface border-b border-dark-outline-variant px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <button id="mobileMenuBtn" type="button" aria-label="Mở danh mục phòng ban" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-navy-glow text-dark-on-surface hover:bg-pill-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-pink">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-brand-pink text-[22px]" aria-hidden="true">local_florist</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">D2D <span class="text-brand-pink">Factory</span></span>
+          <span class="hidden sm:inline-block text-dark-on-surface-variant font-body text-body-sm">· Xưởng Xanh · Kho Hồ sơ</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs bg-navy-base border border-dark-outline-variant rounded px-2.5 py-1.5 w-40 sm:w-64 md:w-72 focus-within:ring-2 focus-within:ring-brand-pink">
+          <span class="material-symbols-outlined text-brand-pink text-[18px] shrink-0" aria-hidden="true">search</span>
+          <label for="topbarSearchInput" class="sr-only">Tìm nhanh hồ sơ</label>
+          <input id="topbarSearchInput" type="search" placeholder="Tìm nhanh hồ sơ, mã..." class="w-full bg-transparent border-0 text-dark-on-surface placeholder:text-dark-on-surface-variant font-body text-body-sm py-0 px-1 focus:ring-0">
+        </div>
+
+        <!-- COMPONENT: button-with-icon -->
+        <a href="../upload-document/TaiLenHoSo.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-sm px-3.5 py-2 rounded bg-light-secondary text-light-on-secondary hover:bg-brand-rose-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-pink transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg hidden sm:inline">Thêm hồ sơ mới</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Sub-module Bar (2 Tabs below Header) -->
+    <nav aria-label="Thanh phân hệ" class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md lg:px-gutter-lg flex items-center gap-gutter-lg overflow-x-auto">
+      <a href="../document-archive/QuanLyHoSo.html" class="inline-flex items-center gap-gutter-sm py-3 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_shared</span>
+        <span>Kho Hồ sơ &amp; Chứng từ</span>
+      </a>
+      <a href="../expiry-alerts/NhacHanCanhBaoPhapLy.html" aria-current="page" class="inline-flex items-center gap-gutter-sm py-3 border-b-2 border-light-secondary text-light-secondary font-label text-label-lg whitespace-nowrap">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event_available</span>
+        <span>Nhắc hạn &amp; Lịch tuân thủ</span>
+        <span id="subNavCountBadge" class="px-2 py-0.5 rounded-full bg-badge-urgent-bg text-badge-urgent-text font-label text-label-sm tabular-nums">8</span>
+      </a>
+    </nav>
+
+    <!-- App Shell Body -->
+    <div class="flex-1 flex relative">
+
+      <!-- Mobile Drawer Backdrop -->
+      <div id="sidebarBackdrop" class="fixed inset-0 bg-navy-deepest/60 z-30 lg:hidden" hidden></div>
+
+      <!-- Left Sidebar -->
+      <aside id="sidebarNav" aria-label="Danh mục phòng ban" class="fixed lg:static inset-y-0 left-0 z-40 w-sidebar-width min-h-screen bg-light-surface-container-low border-r border-light-outline-variant p-gutter-md flex flex-col gap-gutter-lg -translate-x-full lg:translate-x-0 transition-transform duration-drawer-enter ease-drawer-enter">
+        <div class="flex items-center justify-between lg:hidden pb-gutter-sm border-b border-light-outline-variant">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Phòng ban lưu trữ</span>
+          <button id="closeSidebarBtn" type="button" aria-label="Đóng danh mục" class="p-1.5 rounded hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav class="flex flex-col gap-gutter-xs" aria-label="Phân loại theo phòng ban">
+          <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant px-2.5 pb-1">Lưu trữ theo phòng ban</p>
+
+          <a href="../document-archive/QuanLyHoSo.html" class="w-full flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded text-left text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">inventory_2</span>
+              <span data-design-text-token="label-lg">Tất cả hồ sơ</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant tabular-nums">19</span>
+          </a>
+
+          <a href="../document-archive/QuanLyHoSo.html" class="w-full flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded text-left text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">badge</span>
+              <span data-design-text-token="label-lg">Nhân sự &amp; ATLĐ</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant tabular-nums">3</span>
+          </a>
+
+          <a href="../legal-folder/ThuMucHopDongPhapLy.html" class="w-full flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded text-left text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">gavel</span>
+              <span data-design-text-token="label-lg">Hợp đồng &amp; Pháp lý</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant tabular-nums">9</span>
+          </a>
+
+          <a href="../document-archive/QuanLyHoSo.html" class="w-full flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded text-left text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">shopping_bag</span>
+              <span data-design-text-token="label-lg">Khách hàng &amp; Đơn hàng</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant tabular-nums">4</span>
+          </a>
+
+          <a href="../document-archive/QuanLyHoSo.html" class="w-full flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded text-left text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">verified_user</span>
+              <span data-design-text-token="label-lg">QC &amp; Kiểm định</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant tabular-nums">3</span>
+          </a>
+        </nav>
+
+        <div class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+          <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant px-2.5 pb-1">Cảnh báo &amp; Bảo mật</p>
+          <a href="#compliance-board" aria-current="page" class="w-full flex items-center justify-between gap-gutter-sm px-3 py-2 rounded text-left bg-sidebar-active-bg text-sidebar-active-text font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-badge-urgent-text text-[19px]" aria-hidden="true">notifications_active</span>
+              <span data-design-text-token="label-lg">Nhắc hạn (≤ 30 ngày)</span>
+            </span>
+            <!-- COMPONENT: badge-numeric -->
+            <span id="sidebarBadgeCount" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[24px] px-2 py-0.5 rounded-full bg-badge-urgent-bg text-badge-urgent-text font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">8</span>
+            </span>
+          </a>
+
+          <a href="../document-archive/QuanLyHoSo.html" class="w-full flex items-center gap-gutter-sm px-3 py-2 rounded text-left text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">lock_person</span>
+            <span data-design-text-token="label-lg">Phân quyền xem</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main id="compliance-board" class="flex-1 min-w-0 p-gutter-md lg:p-page-margin flex flex-col gap-gutter-md">
+
+        <!-- 4 Top KPI Summary Cards -->
+        <section aria-label="Tổng quan tuân thủ và hạn hiệu lực" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+          <div class="h-full bg-light-surface-container-lowest border border-light-outline-variant border-b-2 border-b-light-tertiary rounded-lg p-gutter-md flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Tổng hồ sơ hiển thị</span>
+              <span class="material-symbols-outlined text-light-on-surface-variant text-[20px]" aria-hidden="true">description</span>
+            </div>
+            <p id="kpiTotalDocs" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">19</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">19/19 hồ sơ được phép xem (BGĐ)</p>
+          </div>
+
+          <div class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Đã quá hạn</span>
+              <span class="material-symbols-outlined text-light-error text-[20px]" aria-hidden="true">error_outline</span>
+            </div>
+            <p id="kpiOverdue" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-error tabular-nums">2</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Cần gia hạn hoặc bổ sung ngay</p>
+          </div>
+
+          <div class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Sắp đến hạn (≤ 30 ngày)</span>
+              <span class="material-symbols-outlined text-warning text-[20px]" aria-hidden="true">schedule</span>
+            </div>
+            <p id="kpiDueSoon" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-warning tabular-nums">6</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tự động nhắc trước 30 / 15 / 7 ngày</p>
+          </div>
+
+          <div class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Đạt chuẩn &amp; còn hiệu lực</span>
+              <span class="material-symbols-outlined text-success text-[20px]" aria-hidden="true">verified_user</span>
+            </div>
+            <p id="kpiComplianceRate" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-success tabular-nums">89.5%</p>
+            <p id="kpiComplianceSub" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">17/19 hồ sơ không quá hạn</p>
+          </div>
+        </section>
+
+        <!-- Overdue Alert Banner Strip -->
+        <section aria-label="Cảnh báo quá hạn" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-error text-[20px] shrink-0 mt-0.5" aria-hidden="true">notifications_active</span>
+            <p id="alertStripText" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+              <strong class="font-semibold">Cảnh báo quá hạn (2):</strong>
+              HS-PL-002 (Biên bản Kiểm tra &amp; Chứng nhận PCCC — Xưởng May A &amp; B); HS-PL-004 (Phụ lục Đơn giá &amp; Cam kết Bảo mật NDA — Khách B). Có <strong class="font-semibold">6</strong> hồ sơ khác sắp đến hạn trong 30 ngày.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-md pl-7">
+            <button id="openCalendarModalBtn" type="button" class="px-3.5 py-1.5 rounded border border-light-tertiary/40 bg-light-surface-container-lowest text-light-tertiary hover:bg-light-tertiary-container font-label text-label-sm transition-colors duration-state-change">
+              Mở lịch nhắc hạn
+            </button>
+            <button id="resetSampleDataBtn" type="button" class="px-2 py-1.5 text-light-tertiary hover:underline font-label text-label-sm">
+              Khôi phục dữ liệu mẫu
+            </button>
+          </div>
+        </section>
+
+        <!-- 3-Column Compliance Kanban Board -->
+        <section aria-label="Bảng phân loại hồ sơ quá hạn và sắp hết hạn" class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-md items-start">
+
+          <!-- Column 1: Đã quá hạn -->
+          <div class="bg-light-surface-container-low border border-light-outline-variant border-t-2 border-t-light-error rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-2 pb-gutter-xs">
+              <div class="flex flex-col gap-0.5">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Đã quá hạn</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Cần gia hạn hoặc cập nhật biên bản thay thế ngay</p>
+              </div>
+              <span id="colOverdueCount" class="inline-flex items-center justify-center min-w-[24px] h-6 px-2 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums shrink-0">2</span>
+            </div>
+            <div id="colOverdueList" class="flex flex-col gap-gutter-sm"></div>
+          </div>
+
+          <!-- Column 2: Khẩn cấp (<= 15 ngày) -->
+          <div class="bg-light-surface-container-low border border-light-outline-variant border-t-2 border-t-warning rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-2 pb-gutter-xs">
+              <div class="flex flex-col gap-0.5">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Khẩn cấp (≤ 15 ngày)</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Sắp chạm ngưỡng hạn hợp đồng, CRD hoặc audit</p>
+              </div>
+              <span id="colUrgentCount" class="inline-flex items-center justify-center min-w-[24px] h-6 px-2 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums shrink-0">3</span>
+            </div>
+            <div id="colUrgentList" class="flex flex-col gap-gutter-sm"></div>
+          </div>
+
+          <!-- Column 3: Nhắc sớm (16 - 30 ngày) -->
+          <div class="bg-light-surface-container-low border border-light-outline-variant border-t-2 border-t-light-tertiary rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-2 pb-gutter-xs">
+              <div class="flex flex-col gap-0.5">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Nhắc sớm (16 – 30 ngày)</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Chuẩn bị hồ sơ kiểm định và gia hạn định kỳ</p>
+              </div>
+              <span id="colEarlyCount" class="inline-flex items-center justify-center min-w-[24px] h-6 px-2 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums shrink-0">3</span>
+            </div>
+            <div id="colEarlyList" class="flex flex-col gap-gutter-sm"></div>
+          </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-auto pt-gutter-md border-t border-light-outline-variant flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-light-on-surface-variant font-body text-body-sm">
+          <span>D2D Factory · Hệ thống Quản lý Hồ sơ &amp; Chứng từ (Dữ liệu vận hành ngày 14/12/2026)</span>
+          <span>Nguồn nghiệp vụ: AS-IS/TO-BE D2D Long An · Cloudflare Worker + D1 + Email Routing</span>
+        </footer>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Detail Modal (Xem chi tiết & Cấu hình nhắc 7 / 15 / 30 / 60 ngày) -->
+  <div id="detailModal" class="fixed inset-0 z-50 bg-navy-deepest/60 flex items-center justify-center p-gutter-md" hidden>
+    <div role="dialog" aria-modal="true" aria-labelledby="modalDocTitle" class="w-full max-w-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+        <div class="flex flex-col gap-1">
+          <span id="modalDocCode" class="font-mono text-mono-sm text-light-secondary">HS-PL-004</span>
+          <h3 id="modalDocTitle" class="font-title text-title-lg text-light-on-surface">Phụ lục Đơn giá &amp; Cam kết Bảo mật NDA — Khách B</h3>
+        </div>
+        <button id="closeDetailModalBtn" type="button" aria-label="Đóng chi tiết" class="p-1.5 rounded hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <p id="modalDocImpact" class="font-body text-body-md text-light-on-surface-variant"></p>
+
+      <dl class="grid grid-cols-2 gap-gutter-sm bg-light-surface-container-low p-gutter-md rounded-lg border border-light-outline-variant">
+        <div>
+          <dt class="font-label text-label-sm text-light-on-surface-variant">Phòng ban</dt>
+          <dd id="modalDocDept" class="font-body text-body-sm font-semibold text-light-on-surface mt-0.5"></dd>
+        </div>
+        <div>
+          <dt class="font-label text-label-sm text-light-on-surface-variant">Phụ trách</dt>
+          <dd id="modalDocOwner" class="font-body text-body-sm font-semibold text-light-on-surface mt-0.5"></dd>
+        </div>
+        <div>
+          <dt class="font-label text-label-sm text-light-on-surface-variant">Ngày hết hạn</dt>
+          <dd id="modalDocExpiry" class="font-body text-body-sm font-semibold text-light-error mt-0.5 tabular-nums"></dd>
+        </div>
+        <div>
+          <dt class="font-label text-label-sm text-light-on-surface-variant">Kênh nhắc</dt>
+          <dd class="font-body text-body-sm font-semibold text-light-on-surface mt-0.5">Zalo OA + Email</dd>
+        </div>
+      </dl>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="remindDaysSelect" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Cấu hình ngưỡng nhắc trước kỳ hạn</label>
+        <select id="remindDaysSelect" class="w-full px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-sm text-light-on-surface">
+          <option value="7">Nhắc trước 7 ngày</option>
+          <option value="15">Nhắc trước 15 ngày</option>
+          <option value="30" selected>Nhắc trước 30 ngày (Mặc định)</option>
+          <option value="60">Nhắc trước 60 ngày</option>
+        </select>
+      </div>
+
+      <div id="modalNotifyToast" class="p-3 rounded bg-card-leave-bg border border-card-leave-border text-success font-body text-body-sm" hidden>
+        Đã gửi thông báo nhắc hạn qua Zalo OA &amp; Email đến người phụ trách.
+      </div>
+
+      <div class="flex flex-wrap items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+        <button id="modalSendNotifyBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container font-label text-label-sm">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">send</span>
+          <span>Gửi nhắc ngay</span>
+        </button>
+        <button id="modalRenewBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-navy-glow font-label text-label-sm">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">autorenew</span>
+          <span>Gia hạn +1 năm</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Calendar Modal (Mở lịch nhắc hạn) -->
+  <div id="calendarModal" class="fixed inset-0 z-50 bg-navy-deepest/60 flex items-center justify-center p-gutter-md" hidden>
+    <div role="dialog" aria-modal="true" aria-labelledby="calendarModalTitle" class="w-full max-w-2xl rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-light-primary text-[22px]" aria-hidden="true">calendar_month</span>
+          <h3 id="calendarModalTitle" class="font-title text-title-lg text-light-on-surface">Lịch nhắc hạn &amp; Tuân thủ theo tháng</h3>
+        </div>
+        <button id="closeCalendarModalBtn" type="button" aria-label="Đóng lịch nhắc hạn" class="p-1.5 rounded hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <h4 class="font-title text-title-md text-light-on-surface pb-1 border-b border-light-outline-variant">Tháng 12/2026 (5 hồ sơ)</h4>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-light-on-surface">
+            <li><strong class="font-mono text-mono-sm text-light-error">01/12</strong> · HS-PL-004 (NDA Khách B)</li>
+            <li><strong class="font-mono text-mono-sm text-light-error">09/12</strong> · HS-PL-002 (Chứng nhận PCCC)</li>
+            <li><strong class="font-mono text-mono-sm text-warning">20/12</strong> · HS-KH-007 (Đơn hàng PO-2612A)</li>
+            <li><strong class="font-mono text-mono-sm text-warning">22/12</strong> · HS-QC-014 (BSCI Audit 2026)</li>
+            <li><strong class="font-mono text-mono-sm text-warning">28/12</strong> · HS-PL-003 (HĐ Gia công Khách A)</li>
+          </ul>
+        </div>
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <h4 class="font-title text-title-md text-light-on-surface pb-1 border-b border-light-outline-variant">Tháng 01/2027 (3 hồ sơ)</h4>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-light-on-surface">
+            <li><strong class="font-mono text-mono-sm text-light-tertiary">05/01</strong> · HS-PL-005 (Bảo vệ Môi trường)</li>
+            <li><strong class="font-mono text-mono-sm text-light-tertiary">10/01</strong> · HS-NS-018 (Khám Sức khỏe ATLĐ)</li>
+            <li><strong class="font-mono text-mono-sm text-light-tertiary">10/01</strong> · HS-QC-012 (REACH / RoHS)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const INITIAL_ITEMS = [
+        {
+          id: "HS-PL-004",
+          column: "overdue",
+          badgeText: "Quá hạn 12 ngày",
+          title: "Phụ lục Đơn giá & Cam kết Bảo mật NDA — Khách B",
+          dept: "Pháp lý & BGĐ",
+          owner: "Trần Trúc Như",
+          expiry: "01/12/2026",
+          remindDays: "30",
+          impact: "Cần gia hạn hoặc cập nhật phụ lục đơn giá và cam kết bảo mật NDA trước khi tiếp tục nhận đơn hàng mới từ Khách B."
+        },
+        {
+          id: "HS-PL-002",
+          column: "overdue",
+          badgeText: "Quá hạn 4 ngày",
+          title: "Biên bản Kiểm tra & Chứng nhận PCCC — Xưởng May A & B",
+          dept: "Pháp lý & BGĐ",
+          owner: "Trần Minh Tuấn (ATLĐ)",
+          expiry: "09/12/2026",
+          remindDays: "30",
+          impact: "Bắt buộc duy trì hiệu lực liên tục theo quy định PCCC và tiêu chuẩn đánh giá nhà xưởng của khách hàng EU."
+        },
+        {
+          id: "HS-KH-007",
+          column: "urgent",
+          badgeText: "Còn 7 ngày",
+          title: "Đơn hàng PO-2612A (ART-050 · 1.623 đôi) & Bảng chia chuyền",
+          dept: "Kế hoạch & Đơn hàng",
+          owner: "Trần Trúc Như",
+          expiry: "20/12/2026",
+          remindDays: "15",
+          impact: "Chạm ngưỡng CRD xuất hàng lô ART-050; cần đối chiếu tiến độ đóng gói và biên bản kiểm định cuối chuyền."
+        },
+        {
+          id: "HS-QC-014",
+          column: "urgent",
+          badgeText: "Còn 9 ngày",
+          title: "Báo cáo Đánh giá Tuân thủ Xã hội Nhà máy (BSCI Audit 2026)",
+          dept: "QC & Kiểm định",
+          owner: "Ban Giám đốc",
+          expiry: "22/12/2026",
+          remindDays: "15",
+          impact: "Hồ sơ audit định kỳ phục vụ đánh giá tuân thủ xã hội của đối tác xuất khẩu châu Âu."
+        },
+        {
+          id: "HS-PL-003",
+          column: "urgent",
+          badgeText: "Còn 15 ngày",
+          title: "Hợp đồng Nguyên tắc Gia công Giày dép — Khách A (2026–2027)",
+          dept: "Pháp lý & BGĐ",
+          owner: "Ban Giám đốc",
+          expiry: "28/12/2026",
+          remindDays: "30",
+          impact: "Cần ký gia hạn hợp đồng nguyên tắc năm 2027 để đảm bảo lịch cấp phát nguyên phụ liệu đầu tháng 01."
+        },
+        {
+          id: "HS-PL-005",
+          column: "early",
+          badgeText: "Còn 23 ngày",
+          title: "Giấy xác nhận Kế hoạch Bảo vệ Môi trường & Xả thải",
+          dept: "Pháp lý & BGĐ",
+          owner: "Ban Giám đốc",
+          expiry: "05/01/2027",
+          remindDays: "30",
+          impact: "Hồ sơ môi trường định kỳ hàng năm cho phân xưởng nhuộm và xử lý nước thải."
+        },
+        {
+          id: "HS-NS-018",
+          column: "early",
+          badgeText: "Còn 28 ngày",
+          title: "Sổ Khám Sức khỏe Định kỳ & Huấn luyện ATLĐ (306 công nhân)",
+          dept: "Nhân sự & ATLĐ",
+          owner: "Nguyễn Thị Lan (HR)",
+          expiry: "10/01/2027",
+          remindDays: "30",
+          impact: "Chứng nhận sức khỏe định kỳ và an toàn lao động cho Tổ A, B, C và Tổ Chuẩn bị."
+        },
+        {
+          id: "HS-QC-012",
+          column: "early",
+          badgeText: "Còn 28 ngày",
+          title: "Chứng chỉ Kiểm định Hóa chất & Vật tư (REACH / RoHS) — Lô Keo & Da PU",
+          dept: "QC & Kiểm định",
+          owner: "Phạm Thị Mai (Trưởng QC)",
+          expiry: "10/01/2027",
+          remindDays: "30",
+          impact: "Đảm bảo lô keo dán và da PU đáp ứng tiêu chuẩn hóa chất an toàn trước đợt sản xuất Q1/2027."
+        }
+      ];
+
+      let items = INITIAL_ITEMS.map(function (it) { return Object.assign({}, it); });
+      let searchQuery = "";
+      let activeItemId = null;
+
+      const colOverdueList = document.getElementById("colOverdueList");
+      const colUrgentList = document.getElementById("colUrgentList");
+      const colEarlyList = document.getElementById("colEarlyList");
+      const detailModal = document.getElementById("detailModal");
+      const calendarModal = document.getElementById("calendarModal");
+      const modalNotifyToast = document.getElementById("modalNotifyToast");
+
+      function createCardHtml(item) {
+        let badgeClasses = "bg-badge-urgent-bg text-badge-urgent-text";
+        if (item.column === "urgent") {
+          badgeClasses = "bg-light-secondary-container text-light-on-secondary-container";
+        } else if (item.column === "early") {
+          badgeClasses = "bg-light-tertiary-container text-light-on-tertiary-container";
+        } else if (item.column === "renewed") {
+          badgeClasses = "bg-card-leave-bg text-success border border-card-leave-border";
+        }
+
+        return (
+          '<article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<span class="font-mono text-mono-sm text-light-on-surface-variant">' + item.id + '</span>' +
+              '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label text-label-sm shrink-0 ' + badgeClasses + '">' + item.badgeText + '</span>' +
+            '</div>' +
+            '<h3 class="font-title text-title-md text-light-on-surface text-balance">' + item.title + '</h3>' +
+            '<p class="font-body text-body-sm text-light-on-surface-variant">' + item.dept + ' · Phụ trách: ' + item.owner + ' · Hạn: <span class="tabular-nums">' + item.expiry + '</span></p>' +
+            '<div class="flex items-center gap-gutter-sm pt-1">' +
+              '<button type="button" data-action="detail" data-id="' + item.id + '" class="px-3 py-1.5 rounded border border-light-tertiary/40 bg-light-surface-container-lowest text-light-tertiary hover:bg-light-tertiary-container font-label text-label-sm transition-colors duration-state-change">Xem chi tiết</button>' +
+              '<button type="button" data-action="renew" data-id="' + item.id + '" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary hover:bg-navy-glow font-label text-label-sm transition-colors duration-state-change">Gia hạn +1 năm</button>' +
+            '</div>' +
+          '</article>'
+        );
+      }
+
+      function renderBoard() {
+        const filtered = items.filter(function (it) {
+          if (it.column === "renewed") return false;
+          if (!searchQuery) return true;
+          const q = searchQuery.toLowerCase();
+          return it.id.toLowerCase().includes(q) || it.title.toLowerCase().includes(q) || it.owner.toLowerCase().includes(q) || it.dept.toLowerCase().includes(q);
+        });
+
+        const overdue = filtered.filter(function (it) { return it.column === "overdue"; });
+        const urgent = filtered.filter(function (it) { return it.column === "urgent"; });
+        const early = filtered.filter(function (it) { return it.column === "early"; });
+
+        document.getElementById("colOverdueCount").textContent = overdue.length;
+        document.getElementById("colUrgentCount").textContent = urgent.length;
+        document.getElementById("colEarlyCount").textContent = early.length;
+
+        const totalActive = overdue.length + urgent.length + early.length;
+        document.getElementById("subNavCountBadge").textContent = totalActive;
+        document.getElementById("sidebarBadgeCount").textContent = totalActive;
+
+        const overdueAll = items.filter(function (it) { return it.column === "overdue"; }).length;
+        const dueSoonAll = items.filter(function (it) { return it.column === "urgent" || it.column === "early"; }).length;
+        const compliantCount = 19 - overdueAll;
+        const rate = ((compliantCount / 19) * 100).toFixed(1) + "%";
+
+        document.getElementById("kpiOverdue").textContent = overdueAll;
+        document.getElementById("kpiDueSoon").textContent = dueSoonAll;
+        document.getElementById("kpiComplianceRate").textContent = rate;
+        document.getElementById("kpiComplianceSub").textContent = compliantCount + "/19 hồ sơ không quá hạn";
+
+        colOverdueList.innerHTML = overdue.length ? overdue.map(createCardHtml).join("") : '<p class="font-body text-body-sm text-light-on-surface-variant py-2">Không có hồ sơ quá hạn.</p>';
+        colUrgentList.innerHTML = urgent.length ? urgent.map(createCardHtml).join("") : '<p class="font-body text-body-sm text-light-on-surface-variant py-2">Không có hồ sơ khẩn cấp.</p>';
+        colEarlyList.innerHTML = early.length ? early.map(createCardHtml).join("") : '<p class="font-body text-body-sm text-light-on-surface-variant py-2">Không có hồ sơ nhắc sớm.</p>';
+      }
+
+      function renewItem(id) {
+        const target = items.find(function (it) { return it.id === id; });
+        if (!target) return;
+        target.column = "renewed";
+        renderBoard();
+      }
+
+      function openDetailModal(id) {
+        const target = items.find(function (it) { return it.id === id; });
+        if (!target) return;
+        activeItemId = id;
+        document.getElementById("modalDocCode").textContent = target.id;
+        document.getElementById("modalDocTitle").textContent = target.title;
+        document.getElementById("modalDocImpact").textContent = target.impact;
+        document.getElementById("modalDocDept").textContent = target.dept;
+        document.getElementById("modalDocOwner").textContent = target.owner;
+        document.getElementById("modalDocExpiry").textContent = target.expiry;
+        document.getElementById("remindDaysSelect").value = target.remindDays || "30";
+        modalNotifyToast.hidden = true;
+        detailModal.hidden = false;
+      }
+
+      document.getElementById("compliance-board").addEventListener("click", function (e) {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const action = btn.getAttribute("data-action");
+        const id = btn.getAttribute("data-id");
+        if (action === "detail") openDetailModal(id);
+        if (action === "renew") renewItem(id);
+      });
+
+      document.getElementById("topbarSearchInput").addEventListener("input", function (e) {
+        searchQuery = e.target.value.trim();
+        renderBoard();
+      });
+
+      document.getElementById("resetSampleDataBtn").addEventListener("click", function () {
+        items = INITIAL_ITEMS.map(function (it) { return Object.assign({}, it); });
+        searchQuery = "";
+        document.getElementById("topbarSearchInput").value = "";
+        renderBoard();
+      });
+
+      document.getElementById("closeDetailModalBtn").addEventListener("click", function () {
+        detailModal.hidden = true;
+      });
+      document.getElementById("modalSendNotifyBtn").addEventListener("click", function () {
+        modalNotifyToast.hidden = false;
+      });
+      document.getElementById("modalRenewBtn").addEventListener("click", function () {
+        if (activeItemId) renewItem(activeItemId);
+        detailModal.hidden = true;
+      });
+
+      document.getElementById("openCalendarModalBtn").addEventListener("click", function () {
+        calendarModal.hidden = false;
+      });
+      document.getElementById("closeCalendarModalBtn").addEventListener("click", function () {
+        calendarModal.hidden = true;
+      });
+
+      // Mobile sidebar drawer
+      const sidebar = document.getElementById("sidebarNav");
+      const backdrop = document.getElementById("sidebarBackdrop");
+      document.getElementById("mobileMenuBtn").addEventListener("click", function () {
+        sidebar.classList.remove("-translate-x-full");
+        backdrop.hidden = false;
+      });
+      function closeSidebar() {
+        sidebar.classList.add("-translate-x-full");
+        backdrop.hidden = true;
+      }
+      document.getElementById("closeSidebarBtn").addEventListener("click", closeSidebar);
+      backdrop.addEventListener("click", closeSidebar);
+
+      renderBoard();
+    })();
+  </script>
+
+
+</body></html>

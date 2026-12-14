@@ -1,0 +1,598 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tải lên Hồ sơ &amp; Chứng từ mới — D2D Factory &amp; Xưởng Xanh</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cdddff1a03c841d1===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-deepest': '#0E1633',
+        'navy-portal': '#021942',
+        'navy-base': '#151F4B',
+        'navy-glow': '#1E2C66',
+        'banner-dark': '#131D47',
+        'pill-blue': '#1E4A93',
+        'brand-pink': '#F48FB1',
+        'brand-pink-soft': '#F9C5D5',
+        'brand-pink-vivid': '#E0559A',
+        'brand-pink-hong': '#FF8CC3',
+        'brand-rose-deep': '#B8326A',
+        'accent-gold': '#FACC15',
+        'card-attendance-bg': '#EBF2FC',
+        'card-attendance-border': '#DBE7FA',
+        'card-leave-bg': '#E6F4EA',
+        'card-leave-border': '#D4EAD9',
+        'badge-urgent-bg': '#FCE7F3',
+        'badge-urgent-text': '#BE185D',
+        'sidebar-active-bg': '#FCE7F3',
+        'sidebar-active-text': '#831843',
+        'text-link': '#2563EB',
+        'success': '#157D3C',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#151F4B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DDE1FF',
+        'light-on-primary-container': '#0D1744',
+        'light-secondary': '#BE185D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FCE7F3',
+        'light-on-secondary-container': '#831843',
+        'light-tertiary': '#2563EB',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#DBE1FF',
+        'light-on-tertiary-container': '#00174B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F3F5F9',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F3F5F9',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#334155',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#1E293B',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#BAC4FA',
+        'dark-primary': '#BAC4FA',
+        'dark-on-primary': '#151F4B',
+        'dark-primary-container': '#1E2C66',
+        'dark-on-primary-container': '#DDE1FF',
+        'dark-secondary': '#F48FB1',
+        'dark-on-secondary': '#66002D',
+        'dark-secondary-container': '#831843',
+        'dark-on-secondary-container': '#FCE7F3',
+        'dark-tertiary': '#B4C5FF',
+        'dark-on-tertiary': '#002A78',
+        'dark-tertiary-container': '#003EA8',
+        'dark-on-tertiary-container': '#DBE1FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0E1633',
+        'dark-on-background': '#FFFFFF',
+        'dark-surface': '#151F4B',
+        'dark-surface-dim': '#0E1633',
+        'dark-surface-bright': '#1E2C66',
+        'dark-surface-container-lowest': '#021942',
+        'dark-surface-container-low': '#131D47',
+        'dark-surface-container': '#1E2C66',
+        'dark-surface-container-high': '#234F9B',
+        'dark-surface-container-highest': '#2A5BAE',
+        'dark-on-surface': '#FFFFFF',
+        'dark-surface-variant': '#1E2C66',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#151F4B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+        'sidebar-width': '240px',
+        'topbar-height': '54px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-lift': '200ms',
+        'drawer-enter': '250ms',
+        'drawer-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+        'drawer-enter': '0ms',
+        'drawer-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Topbar (Shell parity) -->
+    <header class="sticky top-0 z-30 min-h-topbar-height bg-navy-deepest text-dark-on-surface border-b border-dark-outline-variant px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <button id="mobileMenuBtn" type="button" aria-label="Mở danh mục phòng ban" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-navy-glow text-dark-on-surface hover:bg-pill-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-pink">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-brand-pink text-[22px]" aria-hidden="true">local_florist</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">D2D <span class="text-brand-pink">Factory</span></span>
+          <span class="hidden sm:inline-block text-dark-on-surface-variant font-body text-body-sm">· Xưởng Xanh · Kho Hồ sơ</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs bg-navy-base border border-dark-outline-variant rounded px-2.5 py-1.5 w-40 sm:w-64 md:w-72 focus-within:ring-2 focus-within:ring-brand-pink">
+          <span class="material-symbols-outlined text-brand-pink text-[18px] shrink-0" aria-hidden="true">search</span>
+          <label for="topbarSearchInput" class="sr-only">Tìm nhanh hồ sơ</label>
+          <input id="topbarSearchInput" type="search" placeholder="Tìm nhanh hồ sơ, mã..." class="w-full bg-transparent border-0 text-dark-on-surface placeholder:text-dark-on-surface-variant font-body text-body-sm py-0 px-1 focus:ring-0">
+        </div>
+
+        <!-- COMPONENT: button-with-icon -->
+        <a href="../document-archive/QuanLyHoSo.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-sm px-3.5 py-2 rounded bg-light-secondary text-light-on-secondary hover:bg-brand-rose-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-pink transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg hidden sm:inline">Kho hồ sơ</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Sub-module Bar (2 Tabs below Header) -->
+    <nav aria-label="Thanh phân hệ" class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md lg:px-gutter-lg flex items-center gap-gutter-lg overflow-x-auto">
+      <a href="../document-archive/QuanLyHoSo.html" aria-current="page" class="inline-flex items-center gap-gutter-sm py-3 border-b-2 border-light-secondary text-light-secondary font-label text-label-lg whitespace-nowrap">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_shared</span>
+        <span>Kho Hồ sơ &amp; Chứng từ</span>
+      </a>
+      <a href="../expiry-alerts/NhacHanCanhBaoPhapLy.html" class="inline-flex items-center gap-gutter-sm py-3 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event_available</span>
+        <span>Nhắc hạn &amp; Lịch tuân thủ</span>
+        <span class="px-2 py-0.5 rounded-full bg-badge-urgent-bg text-badge-urgent-text font-label text-label-sm tabular-nums">8</span>
+      </a>
+    </nav>
+
+    <!-- App Shell Body -->
+    <div class="flex-1 flex relative">
+
+      <!-- Mobile Drawer Backdrop -->
+      <div id="sidebarBackdrop" class="fixed inset-0 bg-navy-deepest/60 z-30 lg:hidden" hidden></div>
+
+      <!-- Left Sidebar -->
+      <aside id="sidebarNav" aria-label="Danh mục phòng ban" class="fixed lg:static inset-y-0 left-0 z-40 w-sidebar-width min-h-screen bg-light-surface-container-low border-r border-light-outline-variant p-gutter-md flex flex-col gap-gutter-lg -translate-x-full lg:translate-x-0 transition-transform duration-drawer-enter ease-drawer-enter">
+        <div class="flex items-center justify-between lg:hidden pb-gutter-sm border-b border-light-outline-variant">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Phòng ban lưu trữ</span>
+          <button id="closeSidebarBtn" type="button" aria-label="Đóng danh mục" class="p-1.5 rounded hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav class="flex flex-col gap-gutter-xs" aria-label="Phân loại theo phòng ban">
+          <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant px-2.5 pb-1">Lưu trữ theo phòng ban</p>
+
+          <a href="../document-archive/QuanLyHoSo.html" class="w-full flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded text-left text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">inventory_2</span>
+              <span data-design-text-token="label-lg">Tất cả hồ sơ</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant tabular-nums">6</span>
+          </a>
+
+          <a href="../document-archive/QuanLyHoSo.html" class="w-full flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded text-left text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">badge</span>
+              <span data-design-text-token="label-lg">Nhân sự &amp; ATLĐ</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant tabular-nums">2</span>
+          </a>
+
+          <a href="../legal-folder/ThuMucHopDongPhapLy.html" class="w-full flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded text-left text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">gavel</span>
+              <span data-design-text-token="label-lg">Hợp đồng &amp; Pháp lý</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant tabular-nums">28</span>
+          </a>
+
+          <a href="../document-archive/QuanLyHoSo.html" class="w-full flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded text-left text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">shopping_bag</span>
+              <span data-design-text-token="label-lg">Khách hàng &amp; Đơn hàng</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant tabular-nums">1</span>
+          </a>
+
+          <a href="../document-archive/QuanLyHoSo.html" class="w-full flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded text-left text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">verified_user</span>
+              <span data-design-text-token="label-lg">QC &amp; Kiểm định</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant tabular-nums">1</span>
+          </a>
+        </nav>
+
+        <div class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+          <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant px-2.5 pb-1">Tác vụ &amp; Cảnh báo</p>
+
+          <a href="#upload-workspace" aria-current="page" class="w-full flex items-center gap-gutter-sm px-3 py-2.5 rounded text-left bg-sidebar-active-bg text-sidebar-active-text font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">cloud_upload</span>
+            <span data-design-text-token="label-lg">Tải lên hồ sơ mới</span>
+          </a>
+
+          <a href="../expiry-alerts/NhacHanCanhBaoPhapLy.html" class="w-full flex items-center justify-between gap-gutter-sm px-3 py-2 rounded text-left text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-badge-urgent-text text-[19px]" aria-hidden="true">notifications_active</span>
+              <span data-design-text-token="label-lg">Nhắc hạn (≤ 30 ngày)</span>
+            </span>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[24px] px-2 py-0.5 rounded-full bg-badge-urgent-bg text-badge-urgent-text font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">5</span>
+            </span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main id="upload-workspace" class="flex-1 min-w-0 p-gutter-md lg:p-page-margin flex flex-col gap-gutter-lg">
+
+        <!-- Hero Banner -->
+        <section aria-label="Tiêu đề trang tải lên hồ sơ" class="rounded-xl bg-banner-dark text-dark-on-surface p-gutter-md lg:p-gutter-lg flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-dark-on-surface-variant">THỨ HAI, 14/12/2026 · SỐ HÓA &amp; LƯU TRỮ CHỨNG TỪ</span>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">Tải lên Hồ sơ &amp; Chứng từ mới</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Gắn mã tham chiếu, chọn phòng ban lưu trữ, cài đặt ngày hết hạn để kích hoạt nhắc hạn tự động và phân quyền xem.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm px-3.5 py-2 rounded-md bg-navy-glow border border-dark-outline-variant">
+              <span class="material-symbols-outlined text-brand-pink text-[18px]" aria-hidden="true">description</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Định dạng</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">PDF · DOCX · JPG</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm px-3.5 py-2 rounded-md bg-navy-glow border border-dark-outline-variant">
+              <span class="material-symbols-outlined text-accent-gold text-[18px]" aria-hidden="true">notifications</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Nhắc mặc định</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-brand-pink tabular-nums">30 ngày</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Upload Form & Permission Split -->
+        <form id="uploadPageForm" class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Left 7 cols: Dropzone + File Queue + Metadata Fields -->
+          <div class="xl:col-span-7 flex flex-col gap-gutter-lg">
+
+            <!-- Dropzone Card -->
+            <section aria-label="Chọn tệp tải lên" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-md">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">1. Chọn hoặc kéo thả tệp chứng từ</h2>
+
+              <label for="fileUploadInput" class="flex flex-col items-center justify-center text-center gap-gutter-sm p-gutter-xl rounded-xl border-2 border-dashed border-light-outline-variant bg-light-surface-container-low hover:border-light-tertiary cursor-pointer transition-colors duration-state-change">
+                <div class="w-14 h-14 rounded-full bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[28px]" aria-hidden="true">cloud_upload</span>
+                </div>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Kéo thả tệp vào đây hoặc nhấn để duyệt máy tính</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Hỗ trợ PDF, DOCX, XLSX, JPG/PNG (tối đa 25MB/tệp) · Cho phép tải lên nhiều phiên bản</p>
+                <span class="mt-2 inline-flex items-center gap-gutter-xs px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+                  <span>Chọn tệp từ máy</span>
+                </span>
+                <input id="fileUploadInput" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png" class="sr-only">
+              </label>
+
+              <!-- Queued Files List -->
+              <div class="flex flex-col gap-gutter-xs">
+                <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Tệp đã chọn để tải lên</p>
+                <ul id="queuedFilesList" class="divide-y divide-light-outline-variant rounded-lg border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+                  <!-- Rendered by JS -->
+                </ul>
+              </div>
+            </section>
+
+            <!-- Metadata Form Card -->
+            <section aria-label="Thông tin định danh và thời hạn hồ sơ" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-md">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">2. Thông tin mã hồ sơ &amp; Nhắc hạn</h2>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-on-surface-variant">Mã tham chiếu</span>
+                  <input id="docCodeInput" type="text" required value="HS-NS-019" class="px-3.5 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md font-mono text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-tertiary">
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-on-surface-variant">Phòng ban lưu trữ</span>
+                  <select id="docDeptInput" class="px-3.5 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-tertiary">
+                    <option value="Nhân sự &amp; ATLĐ">Nhân sự &amp; ATLĐ</option>
+                    <option value="Hợp đồng &amp; Pháp lý">Hợp đồng &amp; Pháp lý</option>
+                    <option value="Khách hàng &amp; Đơn hàng">Khách hàng &amp; Đơn hàng</option>
+                    <option value="QC &amp; Kiểm định">QC &amp; Kiểm định</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Tên hồ sơ / Chứng từ</span>
+                <input id="docTitleInput" type="text" required placeholder="VD: Chứng nhận huấn luyện an toàn lao động Tổ May A - Đợt 2" value="Chứng nhận huấn luyện ATLĐ Tổ May A - Đợt 2" class="px-3.5 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-tertiary">
+              </label>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-on-surface-variant">Ngày cấp / Ký</span>
+                  <input id="docIssueDate" type="text" value="14/12/2026" class="px-3.5 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md tabular-nums">
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-on-surface-variant">Ngày hết hạn</span>
+                  <input id="docExpiryDate" type="text" value="14/12/2027" class="px-3.5 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md tabular-nums">
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-on-surface-variant">Nhắc trước (ngày)</span>
+                  <select id="docRemindDays" class="px-3.5 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-tertiary">
+                    <option value="7">7 ngày</option>
+                    <option value="15">15 ngày</option>
+                    <option value="30" selected>30 ngày (Mặc định)</option>
+                    <option value="60">60 ngày</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Tóm tắt nghiệp vụ</span>
+                <textarea id="docSummaryInput" rows="3" class="px-3.5 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-tertiary">Lưu trữ chứng chỉ vận hành thiết bị và huấn luyện ATLĐ phục vụ kiểm tra liên ngành và Audit khách hàng.</textarea>
+              </label>
+            </section>
+          </div>
+
+          <!-- Right 5 cols: Access Permissions + Recent Uploads + Submit -->
+          <div class="xl:col-span-5 flex flex-col gap-gutter-lg">
+
+            <!-- Permission Settings Card -->
+            <section aria-label="Phân quyền xem hồ sơ" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-md">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">3. Phân quyền xem &amp; Bảo mật</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Thiết lập vai trò được phép xem hoặc cập nhật phiên bản mới cho tài liệu này.</p>
+
+              <div class="rounded-lg border border-light-outline-variant overflow-hidden">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                    <tr>
+                      <th scope="col" class="px-3.5 py-2.5 text-light-on-surface-variant font-label text-label-sm uppercase tracking-wider">Vai trò</th>
+                      <th scope="col" class="px-3.5 py-2.5 text-center text-light-on-surface-variant font-label text-label-sm uppercase tracking-wider">Xem</th>
+                      <th scope="col" class="px-3.5 py-2.5 text-center text-light-on-surface-variant font-label text-label-sm uppercase tracking-wider">Sửa</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-light-outline-variant">
+                    <tr>
+                      <td class="px-3.5 py-2.5 font-body text-body-sm font-semibold text-light-on-surface">Ban Giám đốc (Sếp)</td>
+                      <td class="px-3.5 py-2.5 text-center"><input type="checkbox" checked class="w-4 h-4 rounded-sm text-light-secondary border-light-outline" aria-label="Giám đốc xem"></td>
+                      <td class="px-3.5 py-2.5 text-center"><input type="checkbox" checked class="w-4 h-4 rounded-sm text-light-secondary border-light-outline" aria-label="Giám đốc sửa"></td>
+                    </tr>
+                    <tr>
+                      <td class="px-3.5 py-2.5 font-body text-body-sm font-medium text-light-on-surface">Nhân sự (HR)</td>
+                      <td class="px-3.5 py-2.5 text-center"><input type="checkbox" checked class="w-4 h-4 rounded-sm text-light-secondary border-light-outline" aria-label="HR xem"></td>
+                      <td class="px-3.5 py-2.5 text-center"><input type="checkbox" checked class="w-4 h-4 rounded-sm text-light-secondary border-light-outline" aria-label="HR sửa"></td>
+                    </tr>
+                    <tr>
+                      <td class="px-3.5 py-2.5 font-body text-body-sm text-light-on-surface">Quản lý / Kế hoạch (VP)</td>
+                      <td class="px-3.5 py-2.5 text-center"><input type="checkbox" checked class="w-4 h-4 rounded-sm text-light-secondary border-light-outline" aria-label="VP xem"></td>
+                      <td class="px-3.5 py-2.5 text-center"><input type="checkbox" class="w-4 h-4 rounded-sm text-light-secondary border-light-outline" aria-label="VP sửa"></td>
+                    </tr>
+                    <tr>
+                      <td class="px-3.5 py-2.5 font-body text-body-sm text-light-on-surface">QC &amp; Kiểm định</td>
+                      <td class="px-3.5 py-2.5 text-center"><input type="checkbox" class="w-4 h-4 rounded-sm text-light-secondary border-light-outline" aria-label="QC xem"></td>
+                      <td class="px-3.5 py-2.5 text-center"><input type="checkbox" class="w-4 h-4 rounded-sm text-light-secondary border-light-outline" aria-label="QC sửa"></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <label class="flex items-start gap-gutter-sm p-3 rounded bg-light-surface-container-low border border-light-outline-variant cursor-pointer">
+                <input id="sensitiveFlag" type="checkbox" class="mt-0.5 w-4 h-4 rounded-sm text-light-secondary border-light-outline">
+                <span class="font-body text-body-sm text-light-on-surface">Đánh dấu tài liệu nhạy cảm (tự động ẩn thông tin CCCD, SĐT, CV với VP &amp; Tổ trưởng).</span>
+              </label>
+
+              <div id="uploadSuccessBanner" class="p-3.5 rounded bg-card-leave-bg border border-card-leave-border text-success font-body text-body-sm" hidden>
+                Đã tải lên và lưu hồ sơ vào kho lưu trữ thành công. Nhật ký kiểm toán đã được ghi nhận.
+              </div>
+
+              <!-- COMPONENT: button-primary -->
+              <button id="submitUploadBtn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-5 py-3 rounded bg-light-primary text-light-on-primary hover:bg-navy-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-tertiary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[19px]" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Lưu &amp; Tải lên kho hồ sơ</span>
+              </button>
+            </section>
+
+            <!-- Recent Uploads Card -->
+            <section aria-label="Hồ sơ vừa tải lên gần đây" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Lịch sử tải lên gần đây</h2>
+                <a href="../document-archive/QuanLyHoSo.html" class="font-label text-label-sm px-2.5 py-1 rounded bg-light-tertiary-container text-light-on-tertiary-container hover:underline">Mở kho →</a>
+              </div>
+              <ul id="recentUploadsList" class="divide-y divide-light-outline-variant">
+                <li class="py-2.5 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="font-mono text-mono-sm text-light-on-surface">HS-NS-018</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant truncate">Ket_qua_kham_suc_khoe_To_AB.pdf</p>
+                  </div>
+                  <span class="shrink-0 px-2 py-0.5 rounded-full bg-card-leave-bg text-success border border-card-leave-border font-label text-label-sm">Đã lưu</span>
+                </li>
+                <li class="py-2.5 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="font-mono text-mono-sm text-light-on-surface">HS-PL-012</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant truncate">Phu_luc_02_Hop_dong_EU_Q4.pdf</p>
+                  </div>
+                  <span class="shrink-0 px-2 py-0.5 rounded-full bg-card-leave-bg text-success border border-card-leave-border font-label text-label-sm">Đã lưu</span>
+                </li>
+              </ul>
+            </section>
+
+          </div>
+        </form>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const queuedFiles = [
+        { name: "Chung_nhan_huan_luyen_ATLD_To_May_A.pdf", size: "1.8 MB" }
+      ];
+
+      const queuedFilesList = document.getElementById("queuedFilesList");
+      const fileInput = document.getElementById("fileUploadInput");
+      const successBanner = document.getElementById("uploadSuccessBanner");
+      const recentUploadsList = document.getElementById("recentUploadsList");
+
+      function renderQueue() {
+        if (queuedFiles.length === 0) {
+          queuedFilesList.innerHTML = '<li class="p-3 text-center font-body text-body-sm text-light-on-surface-variant">Chưa có tệp nào được chọn.</li>';
+          return;
+        }
+        queuedFilesList.innerHTML = queuedFiles.map(function (f, idx) {
+          return (
+            '<li class="px-3.5 py-2.5 flex items-center justify-between gap-2">' +
+              '<div class="flex items-center gap-2.5 min-w-0">' +
+                '<span class="material-symbols-outlined text-light-tertiary text-[20px] shrink-0" aria-hidden="true">description</span>' +
+                '<div class="min-w-0">' +
+                  '<p class="font-body text-body-sm font-medium text-light-on-surface truncate">' + f.name + '</p>' +
+                  '<p class="font-body text-body-sm text-light-on-surface-variant">' + f.size + '</p>' +
+                '</div>' +
+              '</div>' +
+              '<button type="button" data-idx="' + idx + '" aria-label="Xóa tệp" class="remove-file-btn p-1 rounded hover:bg-light-surface-container text-light-on-surface-variant">' +
+                '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>' +
+              '</button>' +
+            '</li>'
+          );
+        }).join("");
+
+        document.querySelectorAll(".remove-file-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const idx = Number(btn.getAttribute("data-idx"));
+            queuedFiles.splice(idx, 1);
+            renderQueue();
+          });
+        });
+      }
+
+      fileInput.addEventListener("change", function (e) {
+        Array.from(e.target.files || []).forEach(function (file) {
+          const kb = Math.max(1, Math.round(file.size / 1024));
+          const sizeStr = kb > 1024 ? (kb / 1024).toFixed(1) + " MB" : kb + " KB";
+          queuedFiles.push({ name: file.name, size: sizeStr });
+        });
+        renderQueue();
+      });
+
+      document.getElementById("uploadPageForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const code = document.getElementById("docCodeInput").value.trim() || "HS-NEW-01";
+        const fileName = queuedFiles[0] ? queuedFiles[0].name : (document.getElementById("docTitleInput").value.trim() + ".pdf");
+        const li = document.createElement("li");
+        li.className = "py-2.5 flex items-center justify-between gap-2";
+        li.innerHTML =
+          '<div class="min-w-0">' +
+            '<p class="font-mono text-mono-sm text-light-on-surface">' + code + '</p>' +
+            '<p class="font-body text-body-sm text-light-on-surface-variant truncate">' + fileName + '</p>' +
+          '</div>' +
+          '<span class="shrink-0 px-2 py-0.5 rounded-full bg-card-leave-bg text-success border border-card-leave-border font-label text-label-sm">Vừa tải lên</span>';
+        recentUploadsList.prepend(li);
+        successBanner.hidden = false;
+      });
+
+      // Mobile sidebar drawer
+      const sidebar = document.getElementById("sidebarNav");
+      const backdrop = document.getElementById("sidebarBackdrop");
+      document.getElementById("mobileMenuBtn").addEventListener("click", function () {
+        sidebar.classList.remove("-translate-x-full");
+        backdrop.hidden = false;
+      });
+      function closeSidebar() {
+        sidebar.classList.add("-translate-x-full");
+        backdrop.hidden = true;
+      }
+      document.getElementById("closeSidebarBtn").addEventListener("click", closeSidebar);
+      backdrop.addEventListener("click", closeSidebar);
+
+      renderQueue();
+    })();
+  </script>
+
+
+</body></html>

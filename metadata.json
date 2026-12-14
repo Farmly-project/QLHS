@@ -1,0 +1,6 @@
+{
+  "name": "D2D Factory — Kho Hồ sơ & Chứng từ",
+  "description": "Hệ thống quản lý kho hồ sơ, chứng từ theo phòng ban, nhắc hạn tuân thủ pháp lý và phân quyền xem cho nhà máy D2D Factory · Xưởng Xanh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,1021 @@
+import {
+  ArchiveDocument,
+  ComplianceItem,
+  FolderPageConfig,
+  RecentUploadItem,
+} from '../types/documents';
+
+export const INITIAL_ARCHIVE_DOCS: ArchiveDocument[] = [
+  {
+    id: 'HS-NS-017',
+    title: 'Hồ sơ Ứng viên Tuyển dụng (Email Routing)',
+    subtitle: 'Cloudflare Email Routing → D1 · Tổ May & Chuẩn bị',
+    dept: 'Nhân sự & ATLĐ',
+    group: 'Hồ sơ Lao động',
+    expiry: 'Không giới hạn',
+    status: 'valid',
+    statusLabel: 'Đang hiệu lực',
+    metric: '12 CV mới · 4 nhận việc',
+    sensitive: true,
+    remindDays: '30',
+    summary:
+      'Kết nối luồng tiếp nhận CV tự động từ Cloudflare Email Routing (postal-mime lưu vào D1), theo dõi số lượng CV theo bộ phận và ứng viên đã nhận việc chuyển sang chấm công.',
+    audit: [
+      {
+        time: '14/12/2026 08:42',
+        actor: 'Hệ thống D1',
+        action: 'Tiếp nhận tự động 3 CV mới vào Tổ May',
+      },
+      {
+        time: '12/12/2026 15:10',
+        actor: 'Nguyễn Thị Lan (HR)',
+        action: 'Chuyển 4 ứng viên sang danh sách chấm công',
+      },
+    ],
+  },
+  {
+    id: 'HS-NS-018',
+    title: 'Sổ Khám Sức khỏe Định kỳ & Huấn luyện ATLĐ',
+    subtitle: 'Chứng nhận sức khỏe & thiết bị · Tổ A, B, C, Chuẩn bị',
+    dept: 'Nhân sự & ATLĐ',
+    group: 'Sức khỏe & ATLĐ',
+    expiry: '30/12/2026',
+    status: 'expiring',
+    statusLabel: 'Còn 16 ngày',
+    metric: '306 công nhân',
+    sensitive: false,
+    remindDays: '30',
+    summary:
+      'Lưu trữ chứng nhận sức khỏe định kỳ và chứng chỉ vận hành thiết bị của công nhân các tổ (Tổ A, B, C, Chuẩn bị) phục vụ kiểm tra liên ngành và Audit khách hàng.',
+    audit: [
+      {
+        time: '13/12/2026 10:05',
+        actor: 'Hệ thống Nhắc hạn',
+        action: 'Gửi cảnh báo tái khám trước 30 ngày cho HR',
+      },
+      {
+        time: '01/07/2026 09:20',
+        actor: 'Trần Minh Tuấn (HR)',
+        action: 'Cập nhật kết quả khám đợt 2 cho Tổ A & B',
+      },
+    ],
+  },
+  {
+    id: 'HS-PL-004',
+    title: 'Giấy phép Đủ điều kiện PCCC & Môi trường Xưởng',
+    subtitle: 'Hồ sơ pháp lý bắt buộc · Xưởng Xanh',
+    dept: 'Hợp đồng & Pháp lý',
+    group: 'Giấy phép',
+    expiry: '08/01/2027',
+    status: 'expiring',
+    statusLabel: 'Còn 25 ngày',
+    metric: 'Bản gốc + PDF ký số',
+    sensitive: false,
+    remindDays: '30',
+    summary:
+      'Hồ sơ thẩm duyệt phòng cháy chữa cháy và cam kết bảo vệ môi trường định kỳ tại phân xưởng chính.',
+    audit: [
+      {
+        time: '10/12/2026 14:30',
+        actor: 'Hệ thống Nhắc hạn',
+        action: 'Kích hoạt nhắc hạn 30 ngày trước ngày 08/01/2027',
+      },
+      {
+        time: '08/01/2026 11:00',
+        actor: 'Lê Hoàng Nam (Giám đốc)',
+        action: 'Phê duyệt lưu trữ bản ký số năm 2026',
+      },
+    ],
+  },
+  {
+    id: 'HS-PL-012',
+    title: 'Hợp đồng Gia công Xuất khẩu EU — Q4/2026',
+    subtitle: 'Hợp đồng nguyên tắc & phụ lục thanh khoản',
+    dept: 'Hợp đồng & Pháp lý',
+    group: 'Hợp đồng',
+    expiry: '31/03/2027',
+    status: 'valid',
+    statusLabel: 'Đang hiệu lực',
+    metric: 'Giá trị: 142.000 EUR',
+    sensitive: false,
+    remindDays: '30',
+    summary:
+      'Hợp đồng gia công hàng may mặc xuất khẩu sang đối tác EU, kèm điều khoản kiểm định chất lượng và lịch giao hàng.',
+    audit: [
+      {
+        time: '05/12/2026 16:15',
+        actor: 'Phạm Thu Hà (VP)',
+        action: 'Đính kèm phụ lục 02 về điều chỉnh định mức',
+      },
+    ],
+  },
+  {
+    id: 'HS-KH-029',
+    title: 'Hồ sơ Khách hàng & Đơn hàng PO-2026-884',
+    subtitle: 'Thông số kỹ thuật, packing list & tiến độ giao',
+    dept: 'Khách hàng & Đơn hàng',
+    group: 'Đơn hàng PO',
+    expiry: '15/06/2027',
+    status: 'valid',
+    statusLabel: 'Đang hiệu lực',
+    metric: '18.500 sản phẩm',
+    sensitive: false,
+    remindDays: '15',
+    summary:
+      'Bộ chứng từ đơn hàng PO-2026-884 bao gồm tài liệu kỹ thuật may, mẫu duyệt và lịch xuất container.',
+    audit: [
+      {
+        time: '11/12/2026 09:50',
+        actor: 'Phạm Thu Hà (VP)',
+        action: 'Cập nhật xác nhận mẫu PP từ khách hàng',
+      },
+    ],
+  },
+  {
+    id: 'HS-QC-015',
+    title: 'Báo cáo Kiểm định Chất lượng & Audit Khách hàng',
+    subtitle: 'Tiêu chuẩn AQL 2.5 · Biên bản kiểm tra cuối chuyền',
+    dept: 'QC & Kiểm định',
+    group: 'Kiểm định AQL',
+    expiry: '20/01/2027',
+    status: 'valid',
+    statusLabel: 'Đang hiệu lực',
+    metric: 'Tỷ lệ đạt: 99,2%',
+    sensitive: false,
+    remindDays: '30',
+    summary:
+      'Tổng hợp biên bản kiểm định chất lượng nội bộ và báo cáo đánh giá tuân thủ nhà xưởng phục vụ đối tác.',
+    audit: [
+      {
+        time: '12/12/2026 17:20',
+        actor: 'Đỗ Văn Hùng (QC)',
+        action: 'Tải lên biên bản kiểm định lô hàng tháng 12',
+      },
+    ],
+  },
+];
+
+export const INITIAL_HR_DOCS: ArchiveDocument[] = [
+  {
+    id: 'HS-NS-018',
+    title: 'Sổ Khám Sức khỏe Định kỳ & Huấn luyện ATLĐ',
+    subtitle: '306 công nhân · Tổ A, B, C, Chuẩn bị',
+    dept: 'Nhân sự & ATLĐ',
+    group: 'Sức khỏe & ATLĐ',
+    expiry: '30/12/2026',
+    status: 'expiring',
+    statusLabel: 'Còn 16 ngày',
+    metric: '306 công nhân',
+    remindDays: '30',
+    summary:
+      'Lưu trữ chứng nhận sức khỏe định kỳ và chứng chỉ huấn luyện an toàn lao động của 306 công nhân các tổ phục vụ kiểm tra liên ngành và Audit khách hàng.',
+    audit: [
+      {
+        time: '13/12/2026 10:05',
+        actor: 'Hệ thống Nhắc hạn',
+        action: 'Gửi cảnh báo tái khám trước 30 ngày cho phòng Nhân sự',
+      },
+      {
+        time: '30/06/2026 14:20',
+        actor: 'Nguyễn Thị Lan (HR)',
+        action: 'Cập nhật kết quả khám sức khỏe đợt 1/2026',
+      },
+    ],
+  },
+  {
+    id: 'HS-NS-017',
+    title: 'Hồ sơ Ứng viên Tuyển dụng (Email Routing → D1)',
+    subtitle: '12 CV mới · 4 nhận việc · Tổ May',
+    dept: 'Nhân sự & ATLĐ',
+    group: 'Hồ sơ Lao động',
+    expiry: 'Không giới hạn',
+    status: 'valid',
+    statusLabel: 'Đang hiệu lực',
+    metric: '12 CV · 4 nhận việc',
+    sensitive: true,
+    remindDays: '30',
+    summary:
+      'Kết nối luồng tiếp nhận CV tự động từ Cloudflare Email Routing (postal-mime lưu vào D1), theo dõi số lượng CV theo bộ phận và ứng viên đã nhận việc chuyển sang chấm công.',
+    audit: [
+      {
+        time: '14/12/2026 08:42',
+        actor: 'Hệ thống D1',
+        action: 'Tiếp nhận tự động 3 CV mới vào Tổ May',
+      },
+      {
+        time: '12/12/2026 15:10',
+        actor: 'Nguyễn Thị Lan (HR)',
+        action: 'Chuyển 4 ứng viên sang danh sách chấm công',
+      },
+    ],
+  },
+  {
+    id: 'HS-NS-021',
+    title: 'Chứng chỉ Vận hành Nồi hơi & Thiết bị Áp lực',
+    subtitle: 'Xưởng Nhuộm & Hoàn tất · 6 kỹ thuật viên',
+    dept: 'Nhân sự & ATLĐ',
+    group: 'Sức khỏe & ATLĐ',
+    expiry: '05/01/2027',
+    status: 'expiring',
+    statusLabel: 'Còn 22 ngày',
+    metric: '6 thẻ an toàn Nhóm 3',
+    remindDays: '30',
+    summary:
+      'Chứng chỉ vận hành thiết bị có yêu cầu nghiêm ngặt về an toàn lao động tại khu vực nồi hơi và máy ép nhiệt.',
+    audit: [
+      {
+        time: '11/12/2026 09:00',
+        actor: 'Trần Minh Tuấn (ATLĐ)',
+        action: 'Lên lịch sát hạch gia hạn thẻ an toàn đầu tháng 01/2027',
+      },
+    ],
+  },
+  {
+    id: 'HS-NS-009',
+    title: 'Danh sách Hợp đồng Lao động Toàn xưởng 2026',
+    subtitle: '306/306 đã ký số · Tổ May & QC',
+    dept: 'Nhân sự & ATLĐ',
+    group: 'Hồ sơ Lao động',
+    expiry: '31/12/2027',
+    status: 'valid',
+    statusLabel: 'Đang hiệu lực',
+    metric: '306 hợp đồng',
+    remindDays: '30',
+    summary:
+      'Tổng hợp hợp đồng lao động xác định thời hạn và không xác định thời hạn của toàn bộ công nhân viên tại Xưởng Xanh.',
+    audit: [
+      {
+        time: '01/12/2026 11:30',
+        actor: 'Nguyễn Thị Lan (HR)',
+        action: 'Đối soát 100% chữ ký số và phụ lục lương năm 2026',
+      },
+    ],
+  },
+  {
+    id: 'HS-NS-014',
+    title: 'Hồ sơ Tham gia BHXH & Bảo hiểm Tai nạn LĐ',
+    subtitle: 'Kỳ đóng Q4/2026 · BHXH Long An',
+    dept: 'Nhân sự & ATLĐ',
+    group: 'Nội quy & Phúc lợi',
+    expiry: '31/03/2027',
+    status: 'valid',
+    statusLabel: 'Đang hiệu lực',
+    metric: '306 người tham gia',
+    remindDays: '30',
+    summary:
+      'Biên lai đối chiếu đóng BHXH, BHYT, BHTN và bảo hiểm tai nạn lao động định kỳ hàng quý.',
+    audit: [
+      {
+        time: '05/12/2026 16:00',
+        actor: 'Phạm Thu Hà (Kế toán)',
+        action: 'Lưu chứng từ nộp BHXH kỳ tháng 12/2026',
+      },
+    ],
+  },
+];
+
+export const INITIAL_LEGAL_DOCS: ArchiveDocument[] = [
+  {
+    id: 'HS-PL-004',
+    title: 'Giấy phép Đủ điều kiện PCCC & Môi trường Xưởng',
+    subtitle: 'Số 142/GP-PCCC · Xưởng Xanh',
+    dept: 'Hợp đồng & Pháp lý',
+    group: 'Giấy phép',
+    expiry: '08/01/2027',
+    status: 'expiring',
+    statusLabel: 'Còn 25 ngày',
+    metric: 'Bản gốc + PDF ký số',
+    remindDays: '30',
+    summary:
+      'Hồ sơ thẩm duyệt phòng cháy chữa cháy và cam kết bảo vệ môi trường định kỳ tại phân xưởng chính Xưởng Xanh.',
+    audit: [
+      {
+        time: '10/12/2026 14:30',
+        actor: 'Hệ thống Nhắc hạn',
+        action: 'Kích hoạt nhắc hạn 30 ngày trước ngày 08/01/2027',
+      },
+      {
+        time: '08/01/2026 11:00',
+        actor: 'Lê Hoàng Nam (Giám đốc)',
+        action: 'Phê duyệt lưu trữ bản ký số năm 2026',
+      },
+    ],
+  },
+  {
+    id: 'HS-PL-012',
+    title: 'Hợp đồng Gia công Xuất khẩu EU — Q4/2026',
+    subtitle: 'Số HD-2026-EU04 · Đối tác Nordic Textile',
+    dept: 'Hợp đồng & Pháp lý',
+    group: 'Hợp đồng',
+    expiry: '31/03/2027',
+    status: 'valid',
+    statusLabel: 'Đang hiệu lực',
+    metric: '142.000 EUR · Ký số',
+    remindDays: '30',
+    summary:
+      'Hợp đồng gia công hàng may mặc xuất khẩu sang đối tác EU, kèm phụ lục thanh khoản nguyên phụ liệu và lịch giao hàng.',
+    audit: [
+      {
+        time: '05/12/2026 16:15',
+        actor: 'Phạm Thu Hà (VP)',
+        action: 'Đính kèm phụ lục 02 về điều chỉnh định mức',
+      },
+      {
+        time: '15/10/2026 09:30',
+        actor: 'Lê Hoàng Nam (Giám đốc)',
+        action: 'Ký số hợp đồng nguyên tắc Q4/2026',
+      },
+    ],
+  },
+  {
+    id: 'HS-PL-015',
+    title: 'Hợp đồng Thuê Nhà xưởng & Kho bãi KCN',
+    subtitle: 'Số 09/HDT-KCN · Lô B4 Xưởng Xanh',
+    dept: 'Hợp đồng & Pháp lý',
+    group: 'Hợp đồng',
+    expiry: '10/01/2027',
+    status: 'expiring',
+    statusLabel: 'Còn 27 ngày',
+    metric: 'Diện tích 2.400 m²',
+    remindDays: '30',
+    summary:
+      'Hợp đồng thuê mặt bằng phân xưởng may và kho thành phẩm tại Khu công nghiệp, kèm điều khoản gia hạn tự động.',
+    audit: [
+      {
+        time: '11/12/2026 08:20',
+        actor: 'Hệ thống Nhắc hạn',
+        action: 'Thông báo chuẩn bị phụ lục gia hạn năm 2027',
+      },
+    ],
+  },
+  {
+    id: 'HS-PL-008',
+    title: 'Giấy chứng nhận Đăng ký Kinh doanh (Lần 5)',
+    subtitle: 'MST 0314889210 · Sở KH&ĐT',
+    dept: 'Hợp đồng & Pháp lý',
+    group: 'Pháp lý',
+    expiry: 'Không giới hạn',
+    status: 'valid',
+    statusLabel: 'Đang hiệu lực',
+    metric: 'Bản sao công chứng',
+    remindDays: '30',
+    summary:
+      'Giấy chứng nhận đăng ký doanh nghiệp cập nhật ngành nghề may mặc xuất khẩu và địa điểm kinh doanh Xưởng Xanh.',
+    audit: [
+      {
+        time: '20/08/2026 10:00',
+        actor: 'Nguyễn Thị Lan (HR)',
+        action: 'Số hóa bản công chứng mới nhất',
+      },
+    ],
+  },
+  {
+    id: 'HS-PL-018',
+    title: 'Thỏa ước Lao động Tập thể & Nội quy Xưởng',
+    subtitle: 'Đã đăng ký Sở LĐTBXH · Hiệu lực 2026–2027',
+    dept: 'Hợp đồng & Pháp lý',
+    group: 'Pháp lý',
+    expiry: '30/06/2027',
+    status: 'valid',
+    statusLabel: 'Đang hiệu lực',
+    metric: 'Áp dụng toàn xưởng',
+    remindDays: '30',
+    summary:
+      'Văn bản quy định chế độ phúc lợi, an toàn lao động, giờ làm việc và quy trình kỷ luật lao động nội bộ.',
+    audit: [
+      {
+        time: '01/07/2026 14:00',
+        actor: 'Nguyễn Thị Lan (HR)',
+        action: 'Lưu trữ biên bản tiếp nhận của Sở LĐTBXH',
+      },
+    ],
+  },
+];
+
+export const INITIAL_ORDER_DOCS: ArchiveDocument[] = [
+  {
+    id: 'HS-KH-007',
+    title: 'Đơn hàng PO-2612A (ART-050 · 1.623 đôi) & Bảng chia chuyền',
+    subtitle: 'Khách A · Chuyền May 1–3 · CRD 20/12',
+    dept: 'Khách hàng & Đơn hàng',
+    group: 'Đơn hàng PO',
+    expiry: '20/12/2026',
+    status: 'expiring',
+    statusLabel: 'Còn 7 ngày',
+    metric: '1.623 đôi · 3 chuyền',
+    remindDays: '15',
+    summary:
+      'Đơn hàng xuất khẩu Khách A gồm 1.623 đôi mã ART-050 phân bổ trên Chuyền May 1–3, kèm định mức BOM và lịch kiểm cuối chuyền trước CRD.',
+    audit: [
+      {
+        time: '13/12/2026 16:40',
+        actor: 'Trần Trúc Như (Kế hoạch)',
+        action: 'Cập nhật tiến độ hoàn tất 82% sản lượng gò & đóng gói',
+      },
+      {
+        time: '01/12/2026 09:15',
+        actor: 'Ban Giám đốc',
+        action: 'Phê duyệt bảng chia chuyền và định mức vật tư BOM',
+      },
+    ],
+  },
+  {
+    id: 'HS-KH-014',
+    title: 'Đơn hàng PO-2612B (ART-048 · 950 đôi) & Định mức BOM',
+    subtitle: 'Khách B · Tổ Chuẩn bị & May 2 · CRD 27/12',
+    dept: 'Khách hàng & Đơn hàng',
+    group: 'Đơn hàng PO',
+    expiry: '27/12/2026',
+    status: 'expiring',
+    statusLabel: 'Còn 14 ngày',
+    metric: '950 đôi · Đang gò',
+    remindDays: '15',
+    summary:
+      'Hồ sơ đơn hàng gia công Khách B bao gồm bảng màu vật tư da PU, đế TPR và lịch kiểm tra AQL 2.5 trước ngày xuất xưởng.',
+    audit: [
+      {
+        time: '12/12/2026 11:20',
+        actor: 'Phạm Thị Mai (QC)',
+        action: 'Xác nhận mẫu đầu chuyền đạt chuẩn kích thước',
+      },
+    ],
+  },
+  {
+    id: 'HS-KH-011',
+    title: 'Techpack & Mẫu duyệt PP Sample — Mã hàng ART-052',
+    subtitle: 'Nordic Textile · Da PU & Đế TPR',
+    dept: 'Khách hàng & Đơn hàng',
+    group: 'Hồ sơ Khách hàng',
+    expiry: '31/03/2027',
+    status: 'valid',
+    statusLabel: 'Đang hiệu lực',
+    metric: 'Đã ký duyệt PP Sample',
+    remindDays: '15',
+    summary:
+      'Tài liệu kỹ thuật chi tiết, bảng thông số size run EU 36–43 và biên bản ký duyệt mẫu sản xuất hàng loạt từ Nordic Textile.',
+    audit: [
+      {
+        time: '04/12/2026 14:00',
+        actor: 'Trần Trúc Như (Kế hoạch)',
+        action: 'Lưu trữ bản scan biên bản duyệt PP Sample',
+      },
+    ],
+  },
+  {
+    id: 'HS-KH-003',
+    title: 'Hồ sơ Năng lực & Quy chuẩn Đóng gói — Khách A (EU)',
+    subtitle: 'Tiêu chuẩn thùng carton & mã vạch EAN-13',
+    dept: 'Khách hàng & Đơn hàng',
+    group: 'Hồ sơ Khách hàng',
+    expiry: 'Không giới hạn',
+    status: 'valid',
+    statusLabel: 'Đang hiệu lực',
+    metric: 'Áp dụng toàn bộ PO Khách A',
+    remindDays: '15',
+    summary:
+      'Bộ quy chuẩn đóng gói, nhãn mác carton, chống ẩm và yêu cầu kiểm định hóa chất áp dụng cho tất cả đơn hàng của Khách A.',
+    audit: [
+      {
+        time: '18/10/2026 10:30',
+        actor: 'Phạm Thu Hà (VP)',
+        action: 'Cập nhật phụ lục quy cách tem thùng phiên bản 2026',
+      },
+    ],
+  },
+  {
+    id: 'HS-KH-019',
+    title: 'Bộ Chứng từ Xuất khẩu Lô PO-2611C (Packing List & C/O)',
+    subtitle: 'Đã thông quan · Cảng Cát Lái',
+    dept: 'Khách hàng & Đơn hàng',
+    group: 'Chứng từ Xuất khẩu',
+    expiry: '31/12/2026',
+    status: 'valid',
+    statusLabel: 'Đang hiệu lực',
+    metric: '1.480 đôi · Đã xuất',
+    remindDays: '15',
+    summary:
+      'Bộ chứng từ hoàn chỉnh gồm Commercial Invoice, Packing List, Bill of Lading và C/O Form EUR.1 phục vụ thanh khoản hợp đồng.',
+    audit: [
+      {
+        time: '28/11/2026 17:05',
+        actor: 'Phạm Thu Hà (VP)',
+        action: 'Lưu bản PDF tờ khai thông quan và vận đơn',
+      },
+    ],
+  },
+];
+
+export const INITIAL_QC_DOCS: ArchiveDocument[] = [
+  {
+    id: 'HS-QC-014',
+    title: 'Báo cáo Đánh giá Tuân thủ Xã hội Nhà máy (BSCI Audit 2026)',
+    subtitle: 'amfori BSCI · Ban Giám đốc · Xuất khẩu EU',
+    dept: 'QC & Kiểm định',
+    group: 'Hóa chất & Audit',
+    expiry: '22/12/2026',
+    status: 'expiring',
+    statusLabel: 'Còn 9 ngày',
+    metric: 'Hạng B · Đạt EU',
+    remindDays: '15',
+    summary:
+      'Hồ sơ đánh giá tuân thủ xã hội amfori BSCI định kỳ phục vụ đối tác xuất khẩu châu Âu, kèm kế hoạch khắc phục CAP.',
+    audit: [
+      {
+        time: '13/12/2026 09:30',
+        actor: 'Phạm Thị Mai (Trưởng QC)',
+        action: 'Hoàn tất rà soát hồ sơ PCCC & ATLĐ trước kỳ tái đánh giá',
+      },
+      {
+        time: '22/12/2025 15:00',
+        actor: 'Tổ chức Intertek',
+        action: 'Cấp chứng nhận BSCI Audit hạng B',
+      },
+    ],
+  },
+  {
+    id: 'HS-QC-012',
+    title: 'Chứng chỉ Kiểm định Hóa chất & Vật tư (REACH / RoHS)',
+    subtitle: 'Lô Keo & Da PU · Phạm Thị Mai',
+    dept: 'QC & Kiểm định',
+    group: 'Hóa chất & Audit',
+    expiry: '10/01/2027',
+    status: 'expiring',
+    statusLabel: 'Còn 28 ngày',
+    metric: 'Đạt giới hạn SVHC',
+    remindDays: '30',
+    summary:
+      'Chứng nhận kiểm định hàm lượng hóa chất an toàn theo tiêu chuẩn REACH / RoHS cho lô keo dán đế và da PU đầu vào.',
+    audit: [
+      {
+        time: '10/12/2026 14:15',
+        actor: 'Hệ thống Nhắc hạn',
+        action: 'Gửi thông báo lấy mẫu lô vật tư mới cho Q1/2027',
+      },
+    ],
+  },
+  {
+    id: 'HS-QC-015',
+    title: 'Chứng nhận Hiệu chuẩn Thiết bị Kiểm định QC',
+    subtitle: 'Máy kéo lực & Máy dò kim · Đỗ Văn Hùng',
+    dept: 'QC & Kiểm định',
+    group: 'Hiệu chuẩn Thiết bị',
+    expiry: '12/01/2027',
+    status: 'expiring',
+    statusLabel: 'Còn 29 ngày',
+    metric: '6 thiết bị Lab QC',
+    remindDays: '30',
+    summary:
+      'Đảm bảo độ chính xác của máy kéo lực dán đế, cân phân tích và máy dò kim loại trước đợt xuất hàng EU tháng 1.',
+    audit: [
+      {
+        time: '12/12/2026 10:00',
+        actor: 'Đỗ Văn Hùng (QC)',
+        action: 'Đặt lịch đơn vị Quatest 3 hiệu chuẩn định kỳ',
+      },
+    ],
+  },
+  {
+    id: 'HS-QC-008',
+    title: 'Biên bản Kiểm định AQL 2.5 — Lô PO-2612A (ART-050)',
+    subtitle: '0 lỗi nghiêm trọng · Chuyền May 1–3',
+    dept: 'QC & Kiểm định',
+    group: 'Kiểm định AQL',
+    expiry: '31/03/2027',
+    status: 'valid',
+    statusLabel: 'Đang hiệu lực',
+    metric: 'Đạt AQL 2.5 (98.4%)',
+    remindDays: '30',
+    summary:
+      'Biên bản kiểm tra xác suất cuối chuyền theo tiêu chuẩn AQL 2.5 trên lô 1.623 đôi mã ART-050 xuất Khách A.',
+    audit: [
+      {
+        time: '13/12/2026 17:10',
+        actor: 'Phạm Thị Mai (Trưởng QC)',
+        action: 'Ký duyệt biên bản đạt chuẩn xuất xưởng đợt 1',
+      },
+    ],
+  },
+  {
+    id: 'HS-QC-019',
+    title: 'Kết quả Thử nghiệm Độ bền Dán đế & Bền màu Ma sát',
+    subtitle: 'Phòng Lab Xưởng Xanh · Mã ART-048',
+    dept: 'QC & Kiểm định',
+    group: 'Kiểm định AQL',
+    expiry: '30/06/2027',
+    status: 'valid',
+    statusLabel: 'Đang hiệu lực',
+    metric: 'Lực bóc > 3.8 N/mm',
+    remindDays: '30',
+    summary:
+      'Báo cáo thử nghiệm cơ lý nội bộ cho sản phẩm giày dép mã ART-048 đáp ứng yêu cầu kỹ thuật Khách B.',
+    audit: [
+      {
+        time: '08/12/2026 11:45',
+        actor: 'Đỗ Văn Hùng (QC)',
+        action: 'Lưu kết quả test mẫu đầu chuyền lên kho hồ sơ',
+      },
+    ],
+  },
+];
+
+export const INITIAL_COMPLIANCE_ITEMS: ComplianceItem[] = [
+  {
+    id: 'HS-PL-004',
+    column: 'overdue',
+    badgeText: 'Quá hạn 12 ngày',
+    title: 'Phụ lục Đơn giá & Cam kết Bảo mật NDA — Khách B',
+    dept: 'Pháp lý & BGĐ',
+    owner: 'Trần Trúc Như',
+    expiry: '01/12/2026',
+    remindDays: '30',
+    impact:
+      'Cần gia hạn hoặc cập nhật phụ lục đơn giá và cam kết bảo mật NDA trước khi tiếp tục nhận đơn hàng mới từ Khách B.',
+  },
+  {
+    id: 'HS-PL-002',
+    column: 'overdue',
+    badgeText: 'Quá hạn 4 ngày',
+    title: 'Biên bản Kiểm tra & Chứng nhận PCCC — Xưởng May A & B',
+    dept: 'Pháp lý & BGĐ',
+    owner: 'Trần Minh Tuấn (ATLĐ)',
+    expiry: '09/12/2026',
+    remindDays: '30',
+    impact:
+      'Bắt buộc duy trì hiệu lực liên tục theo quy định PCCC và tiêu chuẩn đánh giá nhà xưởng của khách hàng EU.',
+  },
+  {
+    id: 'HS-KH-007',
+    column: 'urgent',
+    badgeText: 'Còn 7 ngày',
+    title: 'Đơn hàng PO-2612A (ART-050 · 1.623 đôi) & Bảng chia chuyền',
+    dept: 'Kế hoạch & Đơn hàng',
+    owner: 'Trần Trúc Như',
+    expiry: '20/12/2026',
+    remindDays: '15',
+    impact:
+      'Chạm ngưỡng CRD xuất hàng lô ART-050; cần đối chiếu tiến độ đóng gói và biên bản kiểm định cuối chuyền.',
+  },
+  {
+    id: 'HS-QC-014',
+    column: 'urgent',
+    badgeText: 'Còn 9 ngày',
+    title: 'Báo cáo Đánh giá Tuân thủ Xã hội Nhà máy (BSCI Audit 2026)',
+    dept: 'QC & Kiểm định',
+    owner: 'Ban Giám đốc',
+    expiry: '22/12/2026',
+    remindDays: '15',
+    impact:
+      'Hồ sơ audit định kỳ phục vụ đánh giá tuân thủ xã hội của đối tác xuất khẩu châu Âu.',
+  },
+  {
+    id: 'HS-PL-003',
+    column: 'urgent',
+    badgeText: 'Còn 15 ngày',
+    title: 'Hợp đồng Nguyên tắc Gia công Giày dép — Khách A (2026–2027)',
+    dept: 'Pháp lý & BGĐ',
+    owner: 'Ban Giám đốc',
+    expiry: '28/12/2026',
+    remindDays: '30',
+    impact:
+      'Cần ký gia hạn hợp đồng nguyên tắc năm 2027 để đảm bảo lịch cấp phát nguyên phụ liệu đầu tháng 01.',
+  },
+  {
+    id: 'HS-PL-005',
+    column: 'early',
+    badgeText: 'Còn 23 ngày',
+    title: 'Giấy xác nhận Kế hoạch Bảo vệ Môi trường & Xả thải',
+    dept: 'Pháp lý & BGĐ',
+    owner: 'Ban Giám đốc',
+    expiry: '05/01/2027',
+    remindDays: '30',
+    impact:
+      'Hồ sơ môi trường định kỳ hàng năm cho phân xưởng nhuộm và xử lý nước thải.',
+  },
+  {
+    id: 'HS-NS-018',
+    column: 'early',
+    badgeText: 'Còn 28 ngày',
+    title: 'Sổ Khám Sức khỏe Định kỳ & Huấn luyện ATLĐ (306 công nhân)',
+    dept: 'Nhân sự & ATLĐ',
+    owner: 'Nguyễn Thị Lan (HR)',
+    expiry: '10/01/2027',
+    remindDays: '30',
+    impact:
+      'Chứng nhận sức khỏe định kỳ và an toàn lao động cho Tổ A, B, C và Tổ Chuẩn bị.',
+  },
+  {
+    id: 'HS-QC-012',
+    column: 'early',
+    badgeText: 'Còn 28 ngày',
+    title: 'Chứng chỉ Kiểm định Hóa chất & Vật tư (REACH / RoHS) — Lô Keo & Da PU',
+    dept: 'QC & Kiểm định',
+    owner: 'Phạm Thị Mai (Trưởng QC)',
+    expiry: '10/01/2027',
+    remindDays: '30',
+    impact:
+      'Đảm bảo lô keo dán và da PU đáp ứng tiêu chuẩn hóa chất an toàn trước đợt sản xuất Q1/2027.',
+  },
+];
+
+export const INITIAL_RECENT_UPLOADS: RecentUploadItem[] = [
+  {
+    code: 'HS-NS-018',
+    fileName: 'Ket_qua_kham_suc_khoe_To_AB.pdf',
+    statusLabel: 'Đã lưu',
+  },
+  {
+    code: 'HS-PL-012',
+    fileName: 'Phu_luc_02_Hop_dong_EU_Q4.pdf',
+    statusLabel: 'Đã lưu',
+  },
+];
+
+export const FOLDER_CONFIGS: Record<
+  'hr-safety' | 'legal' | 'customer-orders' | 'qc-inspection',
+  FolderPageConfig
+> = {
+  'hr-safety': {
+    page: 'hr-safety',
+    department: 'Nhân sự & ATLĐ',
+    bannerTitle: 'Thư mục Nhân sự & An toàn Lao động',
+    bannerDesc:
+      'Quản lý tập trung hồ sơ 306 công nhân, sổ khám sức khỏe định kỳ, chứng chỉ huấn luyện ATLĐ và luồng tiếp nhận CV (Email Routing → D1).',
+    metrics: [
+      { icon: 'folder_shared', iconColor: 'text-brand-pink', label: 'Tổng hồ sơ', value: '18' },
+      {
+        icon: 'schedule',
+        iconColor: 'text-accent-gold',
+        label: 'Sắp hết hạn',
+        value: '2',
+        valuePink: true,
+      },
+      { icon: 'groups', iconColor: 'text-brand-pink-soft', label: 'Công nhân', value: '306' },
+    ],
+    subfolders: [
+      {
+        id: 'hr-labor',
+        subfolderValue: 'Hồ sơ Lao động',
+        title: 'Hợp đồng & Hồ sơ Lao động',
+        subtitle: 'Tổ A, B, C & Tổ Chuẩn bị',
+        badgeText: '10 hồ sơ',
+        badgeVariant: 'neutral',
+        count: 10,
+        description:
+          'Hợp đồng lao động, hồ sơ 306 công nhân và tiếp nhận CV tự động qua Email Routing.',
+        surfaceVariant: 'attendance',
+      },
+      {
+        id: 'hr-health',
+        subfolderValue: 'Sức khỏe & ATLĐ',
+        title: 'Khám Sức khỏe & ATLĐ',
+        subtitle: 'Định kỳ 6 tháng / 1 năm',
+        badgeText: '2 sắp hết hạn',
+        badgeVariant: 'urgent',
+        count: 5,
+        description:
+          'Sổ khám sức khỏe định kỳ, chứng chỉ vận hành thiết bị và huấn luyện an toàn Nhóm 1–4.',
+        surfaceVariant: 'leave',
+      },
+      {
+        id: 'hr-welfare',
+        subfolderValue: 'Nội quy & Phúc lợi',
+        title: 'Bảo hiểm & Phúc lợi',
+        subtitle: 'BHXH · Chấm công · Ca kíp',
+        badgeText: 'Đầy đủ',
+        badgeVariant: 'success',
+        count: 3,
+        description:
+          'Danh sách tham gia BHXH bắt buộc, nội quy lao động và bảng phân ca xưởng may.',
+        surfaceVariant: 'plain',
+      },
+    ],
+    searchPlaceholder: 'Tìm theo mã (VD: HS-NS-018), chứng chỉ, tổ sản xuất...',
+    colNameHeader: 'Tên hồ sơ & Phạm vi',
+    colExpiryHeader: 'Hạn hiệu lực',
+    summaryLabel: 'Tóm tắt hồ sơ',
+    metricLabel: 'Quy mô áp dụng',
+    expiryLabel: 'Ngày hết hạn',
+    auditLabel: 'Nhật ký cập nhật & Kiểm toán',
+    primaryActionIcon: 'autorenew',
+    primaryActionLabel: 'Cập nhật kỳ hạn mới',
+    modalTitle: 'Thêm hồ sơ Nhân sự & ATLĐ',
+    modalCodePlaceholder: 'VD: HS-NS-025',
+    modalTitlePlaceholder: 'VD: Chứng nhận huấn luyện ATLĐ Nhóm 3 - Tổ May B',
+    modalExpiryDefault: '30/09/2027',
+    modalTitleLabel: 'Tên hồ sơ / Chứng chỉ ATLĐ',
+    modalExpiryLabel: 'Ngày hết hạn',
+  },
+  legal: {
+    page: 'legal',
+    department: 'Hợp đồng & Pháp lý',
+    bannerTitle: 'Thư mục Hợp đồng & Pháp lý',
+    bannerDesc:
+      'Quản lý tập trung hợp đồng gia công, giấy phép hoạt động PCCC – Môi trường và hồ sơ pháp lý doanh nghiệp.',
+    metrics: [
+      { icon: 'folder_special', iconColor: 'text-brand-pink', label: 'Tổng tài liệu', value: '28' },
+      {
+        icon: 'schedule',
+        iconColor: 'text-accent-gold',
+        label: 'Sắp hết hạn',
+        value: '2',
+        valuePink: true,
+      },
+      { icon: 'verified', iconColor: 'text-brand-pink-soft', label: 'Đã ký số', value: '24' },
+    ],
+    subfolders: [
+      {
+        id: 'legal-contracts',
+        subfolderValue: 'Hợp đồng',
+        title: 'Hợp đồng Gia công & Thuê',
+        subtitle: 'Xuất khẩu EU, Nhật · Kho bãi',
+        badgeText: '12 hồ sơ',
+        badgeVariant: 'neutral',
+        count: 12,
+        description:
+          'Theo dõi phụ lục thanh khoản, giá trị hợp đồng và kỳ gia hạn thuê xưởng.',
+        surfaceVariant: 'attendance',
+      },
+      {
+        id: 'legal-permits',
+        subfolderValue: 'Giấy phép',
+        title: 'Giấy phép PCCC & Môi trường',
+        subtitle: 'Kiểm định định kỳ bắt buộc',
+        badgeText: '1 sắp hết hạn',
+        badgeVariant: 'urgent',
+        count: 9,
+        description:
+          'Thẩm duyệt PCCC, cam kết môi trường và chứng nhận đủ điều kiện sản xuất.',
+        surfaceVariant: 'leave',
+      },
+      {
+        id: 'legal-corp',
+        subfolderValue: 'Pháp lý',
+        title: 'Hồ sơ Pháp lý Doanh nghiệp',
+        subtitle: 'ĐKKD · Nội quy · Thỏa ước',
+        badgeText: 'Đầy đủ',
+        badgeVariant: 'success',
+        count: 7,
+        description:
+          'Giấy phép kinh doanh, con dấu điện tử, nội quy lao động và thỏa ước tập thể.',
+        surfaceVariant: 'plain',
+      },
+    ],
+    searchPlaceholder: 'Tìm theo mã (VD: HS-PL-004), tên hợp đồng, giấy phép...',
+    colNameHeader: 'Tên văn bản & Số ký hiệu',
+    colExpiryHeader: 'Hạn hiệu lực',
+    summaryLabel: 'Tóm tắt pháp lý',
+    metricLabel: 'Hình thức lưu',
+    expiryLabel: 'Ngày hết hạn',
+    auditLabel: 'Nhật ký phiên bản & Kiểm toán',
+    primaryActionIcon: 'autorenew',
+    primaryActionLabel: 'Gia hạn / Tải bản mới',
+    modalTitle: 'Thêm hồ sơ Hợp đồng & Pháp lý',
+    modalCodePlaceholder: 'VD: HS-PL-021',
+    modalTitlePlaceholder: 'VD: Hợp đồng cung cấp vải sinh thái Q1/2027',
+    modalExpiryDefault: '30/09/2027',
+    modalTitleLabel: 'Tên văn bản / Hợp đồng',
+    modalExpiryLabel: 'Ngày hết hạn',
+  },
+  'customer-orders': {
+    page: 'customer-orders',
+    department: 'Khách hàng & Đơn hàng',
+    bannerTitle: 'Thư mục Khách hàng & Đơn hàng',
+    bannerDesc:
+      'Lưu trữ tập trung hồ sơ đối tác EU/Nhật, đơn hàng gia công (PO), bảng chia chuyền, định mức BOM và chứng từ xuất khẩu.',
+    metrics: [
+      { icon: 'shopping_bag', iconColor: 'text-brand-pink', label: 'Tổng hồ sơ', value: '15' },
+      {
+        icon: 'schedule',
+        iconColor: 'text-accent-gold',
+        label: 'Sắp đến CRD',
+        value: '2',
+        valuePink: true,
+      },
+      { icon: 'local_shipping', iconColor: 'text-brand-pink-soft', label: 'Đơn đang chạy', value: '6' },
+    ],
+    subfolders: [
+      {
+        id: 'order-techpack',
+        subfolderValue: 'Hồ sơ Khách hàng',
+        title: 'Khách hàng & Techpack',
+        subtitle: 'Khách A, Khách B, Nordic',
+        badgeText: '5 hồ sơ',
+        badgeVariant: 'neutral',
+        count: 5,
+        description:
+          'Hồ sơ đối tác, mẫu duyệt PP Sample, thông số kỹ thuật và quy chuẩn đóng gói.',
+        surfaceVariant: 'attendance',
+      },
+      {
+        id: 'order-po',
+        subfolderValue: 'Đơn hàng PO',
+        title: 'Đơn hàng PO & Chia chuyền',
+        subtitle: 'Theo dõi tiến độ CRD',
+        badgeText: '2 sắp đến hạn',
+        badgeVariant: 'urgent',
+        count: 6,
+        description:
+          'Đơn hàng PO-2612A (ART-050 · 1.623 đôi), định mức BOM và lịch giao hàng từng chuyền.',
+        surfaceVariant: 'leave',
+      },
+      {
+        id: 'order-export',
+        subfolderValue: 'Chứng từ Xuất khẩu',
+        title: 'Xuất khẩu & Thanh khoản',
+        subtitle: 'Packing List · Invoice · C/O',
+        badgeText: 'Đầy đủ',
+        badgeVariant: 'success',
+        count: 4,
+        description:
+          'Vận đơn, chứng nhận xuất xứ C/O, bảng kê đóng gói và đối soát thanh khoản hải quan.',
+        surfaceVariant: 'plain',
+      },
+    ],
+    searchPlaceholder: 'Tìm theo mã (VD: HS-KH-007), PO, khách hàng...',
+    colNameHeader: 'Đơn hàng / Đối tác',
+    colExpiryHeader: 'Hạn / CRD',
+    summaryLabel: 'Tóm tắt đơn hàng',
+    metricLabel: 'Sản lượng / Quy mô',
+    expiryLabel: 'Ngày CRD / Hạn',
+    auditLabel: 'Nhật ký cập nhật & Giao hàng',
+    primaryActionIcon: 'task_alt',
+    primaryActionLabel: 'Xác nhận hoàn tất CRD',
+    modalTitle: 'Thêm hồ sơ Khách hàng & Đơn hàng',
+    modalCodePlaceholder: 'VD: HS-KH-025',
+    modalTitlePlaceholder: 'VD: Đơn hàng PO-2701A (ART-060 · 2.100 đôi)',
+    modalExpiryDefault: '15/02/2027',
+    modalTitleLabel: 'Tên đơn hàng / Hồ sơ đối tác',
+    modalExpiryLabel: 'Ngày CRD / Hạn',
+  },
+  'qc-inspection': {
+    page: 'qc-inspection',
+    department: 'QC & Kiểm định',
+    bannerTitle: 'Thư mục QC & Kiểm định',
+    bannerDesc:
+      'Lưu trữ báo cáo kiểm định AQL 2.5, chứng chỉ hóa chất REACH/RoHS, hồ sơ hiệu chuẩn thiết bị đo và đánh giá tuân thủ BSCI Audit.',
+    metrics: [
+      { icon: 'verified_user', iconColor: 'text-brand-pink', label: 'Tổng hồ sơ', value: '12' },
+      {
+        icon: 'schedule',
+        iconColor: 'text-accent-gold',
+        label: 'Sắp hết hạn',
+        value: '3',
+        valuePink: true,
+      },
+      { icon: 'fact_check', iconColor: 'text-brand-pink-soft', label: 'Đạt AQL 2.5', value: '98.4%' },
+    ],
+    subfolders: [
+      {
+        id: 'qc-aql',
+        subfolderValue: 'Kiểm định AQL',
+        title: 'Kiểm định AQL & Cuối chuyền',
+        subtitle: 'AQL 2.5 · Khách EU, Nhật',
+        badgeText: '5 hồ sơ',
+        badgeVariant: 'neutral',
+        count: 5,
+        description:
+          'Biên bản kiểm đầu chuyền, kiểm ngoại quan, độ bền kéo dán đế và AQL 2.5.',
+        surfaceVariant: 'attendance',
+      },
+      {
+        id: 'qc-reach',
+        subfolderValue: 'Hóa chất & Audit',
+        title: 'Hóa chất REACH & Audit',
+        subtitle: 'BSCI · Vật tư đầu vào',
+        badgeText: '2 sắp hết hạn',
+        badgeVariant: 'urgent',
+        count: 4,
+        description:
+          'Chứng chỉ kiểm định hóa chất lô keo/da PU và báo cáo đánh giá tuân thủ xã hội BSCI.',
+        surfaceVariant: 'leave',
+      },
+      {
+        id: 'qc-calib',
+        subfolderValue: 'Hiệu chuẩn Thiết bị',
+        title: 'Hiệu chuẩn Thiết bị Đo',
+        subtitle: 'Máy kéo · Máy dò kim · Cân',
+        badgeText: '1 cần hiệu chuẩn',
+        badgeVariant: 'success',
+        count: 3,
+        description:
+          'Chứng nhận hiệu chuẩn định kỳ thiết bị phòng Lab QC và máy dò kim loại thành phẩm.',
+        surfaceVariant: 'plain',
+      },
+    ],
+    searchPlaceholder: 'Tìm theo mã (VD: HS-QC-014), chứng chỉ, lô vật tư...',
+    colNameHeader: 'Chứng chỉ / Báo cáo QC',
+    colExpiryHeader: 'Hạn hiệu lực',
+    summaryLabel: 'Tóm tắt kiểm định',
+    metricLabel: 'Kết quả / Chỉ số',
+    expiryLabel: 'Ngày hết hạn',
+    auditLabel: 'Nhật ký kiểm định & Hiệu chuẩn',
+    primaryActionIcon: 'autorenew',
+    primaryActionLabel: 'Cập nhật chứng nhận mới',
+    modalTitle: 'Thêm hồ sơ QC & Kiểm định',
+    modalCodePlaceholder: 'VD: HS-QC-022',
+    modalTitlePlaceholder: 'VD: Kiểm định AQL 2.5 - Lô PO-2612B (ART-048)',
+    modalExpiryDefault: '30/06/2027',
+    modalTitleLabel: 'Tên chứng chỉ / Báo cáo kiểm định',
+    modalExpiryLabel: 'Ngày hết hạn',
+  },
+};

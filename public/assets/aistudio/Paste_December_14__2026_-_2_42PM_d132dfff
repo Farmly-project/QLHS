@@ -1,0 +1,529 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết Hồ sơ &amp; Xem trước Tài liệu — D2D Factory &amp; Xưởng Xanh</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-deepest': '#0E1633',
+        'navy-portal': '#021942',
+        'navy-base': '#151F4B',
+        'navy-glow': '#1E2C66',
+        'banner-dark': '#131D47',
+        'pill-blue': '#1E4A93',
+        'brand-pink': '#F48FB1',
+        'brand-pink-soft': '#F9C5D5',
+        'brand-pink-vivid': '#E0559A',
+        'brand-pink-hong': '#FF8CC3',
+        'brand-rose-deep': '#B8326A',
+        'accent-gold': '#FACC15',
+        'card-attendance-bg': '#EBF2FC',
+        'card-attendance-border': '#DBE7FA',
+        'card-leave-bg': '#E6F4EA',
+        'card-leave-border': '#D4EAD9',
+        'badge-urgent-bg': '#FCE7F3',
+        'badge-urgent-text': '#BE185D',
+        'sidebar-active-bg': '#FCE7F3',
+        'sidebar-active-text': '#831843',
+        'text-link': '#2563EB',
+        'success': '#157D3C',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#151F4B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DDE1FF',
+        'light-on-primary-container': '#0D1744',
+        'light-secondary': '#BE185D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FCE7F3',
+        'light-on-secondary-container': '#831843',
+        'light-tertiary': '#2563EB',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#DBE1FF',
+        'light-on-tertiary-container': '#00174B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F3F5F9',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F3F5F9',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#334155',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#1E293B',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#BAC4FA',
+        'dark-primary': '#BAC4FA',
+        'dark-on-primary': '#151F4B',
+        'dark-primary-container': '#1E2C66',
+        'dark-on-primary-container': '#DDE1FF',
+        'dark-secondary': '#F48FB1',
+        'dark-on-secondary': '#66002D',
+        'dark-secondary-container': '#831843',
+        'dark-on-secondary-container': '#FCE7F3',
+        'dark-tertiary': '#B4C5FF',
+        'dark-on-tertiary': '#002A78',
+        'dark-tertiary-container': '#003EA8',
+        'dark-on-tertiary-container': '#DBE1FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0E1633',
+        'dark-on-background': '#FFFFFF',
+        'dark-surface': '#151F4B',
+        'dark-surface-dim': '#0E1633',
+        'dark-surface-bright': '#1E2C66',
+        'dark-surface-container-lowest': '#021942',
+        'dark-surface-container-low': '#131D47',
+        'dark-surface-container': '#1E2C66',
+        'dark-surface-container-high': '#234F9B',
+        'dark-surface-container-highest': '#2A5BAE',
+        'dark-on-surface': '#FFFFFF',
+        'dark-surface-variant': '#1E2C66',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#151F4B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+        'sidebar-width': '240px',
+        'topbar-height': '54px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-lift': '200ms',
+        'drawer-enter': '250ms',
+        'drawer-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+        'drawer-enter': '0ms',
+        'drawer-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Contextual Header (Detail page keeping navigation parity) -->
+    <header class="sticky top-0 z-30 min-h-topbar-height bg-navy-deepest text-dark-on-surface border-b border-dark-outline-variant px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../document-archive/QuanLyHoSo.html" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-navy-glow text-dark-on-surface hover:bg-pill-blue font-label text-label-sm shrink-0 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span class="hidden sm:inline">Kho hồ sơ</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <span class="material-symbols-outlined text-brand-pink text-[20px] shrink-0" aria-hidden="true">description</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface truncate">Chi tiết Hồ sơ · <span class="font-mono text-brand-pink">HS-PL-004</span></span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <!-- COMPONENT: button-with-icon -->
+        <button id="headerDownloadBtn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-sm px-3.5 py-2 rounded bg-light-secondary text-light-on-secondary hover:bg-brand-rose-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-pink transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg hidden sm:inline">Tải hồ sơ gốc</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Sub-module Bar (2 Tabs below Header) -->
+    <nav aria-label="Thanh phân hệ" class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md lg:px-gutter-lg flex items-center gap-gutter-lg overflow-x-auto">
+      <a href="../document-archive/QuanLyHoSo.html" aria-current="page" class="inline-flex items-center gap-gutter-sm py-3 border-b-2 border-light-secondary text-light-secondary font-label text-label-lg whitespace-nowrap">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_shared</span>
+        <span>Kho Hồ sơ &amp; Chứng từ</span>
+      </a>
+      <a href="../expiry-alerts/NhacHanCanhBaoPhapLy.html" class="inline-flex items-center gap-gutter-sm py-3 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event_available</span>
+        <span>Nhắc hạn &amp; Lịch tuân thủ</span>
+        <span class="px-2 py-0.5 rounded-full bg-badge-urgent-bg text-badge-urgent-text font-label text-label-sm tabular-nums">8</span>
+      </a>
+    </nav>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 w-full max-w-7xl mx-auto p-gutter-md lg:p-page-margin flex flex-col gap-gutter-lg">
+
+      <!-- Download Confirmation Toast (hidden by default) -->
+      <div id="downloadToast" role="status" class="rounded-lg bg-card-leave-bg border border-card-leave-border p-gutter-md flex items-center justify-between gap-gutter-sm text-success" hidden>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">check_circle</span>
+          <span id="downloadToastText" class="font-body text-body-md font-medium">Đang tải xuống hồ sơ gốc: HS-PL-004_GiayPhepPCCC_2026_KySo.pdf (2.4 MB)</span>
+        </div>
+        <button id="closeToastBtn" type="button" aria-label="Đóng thông báo" class="p-1 rounded hover:bg-light-surface-container-lowest">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- 2-Column Detail Layout -->
+      <section aria-label="Xem trước và thông tin hồ sơ" class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left 8 Cols: PDF & Image Previewer -->
+        <div class="xl:col-span-8 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col">
+
+          <!-- Preview Mode Tabs & Controls -->
+          <div class="px-gutter-md py-gutter-sm bg-light-surface-container-low border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs" role="tablist" aria-label="Chế độ xem trước tệp">
+              <button id="tabPdfBtn" type="button" role="tab" aria-selected="true" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">picture_as_pdf</span>
+                <span>Xem trước PDF (4 trang)</span>
+              </button>
+              <button id="tabImgBtn" type="button" role="tab" aria-selected="false" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">image</span>
+                <span>Hình ảnh đính kèm (1)</span>
+              </button>
+            </div>
+
+            <!-- PDF Zoom & Page Controls -->
+            <div id="pdfControlsBar" class="flex items-center gap-gutter-xs">
+              <button id="prevPageBtn" type="button" aria-label="Trang trước" class="p-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_left</span>
+              </button>
+              <span id="pageIndicator" class="px-2 font-mono text-mono-sm text-light-on-surface tabular-nums">Trang 1 / 4</span>
+              <button id="nextPageBtn" type="button" aria-label="Trang sau" class="p-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+              </button>
+              <span class="h-4 w-px bg-light-outline-variant mx-1" aria-hidden="true"></span>
+              <button id="zoomOutBtn" type="button" aria-label="Thu nhỏ" class="p-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+              </button>
+              <span id="zoomLabel" class="px-1.5 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">100%</span>
+              <button id="zoomInBtn" type="button" aria-label="Phóng to" class="p-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- PDF Document Preview Area -->
+          <div id="pdfPreviewPane" class="bg-light-surface-container p-gutter-md lg:p-gutter-lg flex flex-col items-center gap-gutter-md">
+            <article id="pdfSheet" class="w-full max-w-2xl bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-md shadow-sm transition-transform duration-state-change">
+              <div class="text-center border-b border-light-outline-variant pb-gutter-md flex flex-col gap-1">
+                <p class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Độc lập - Tự do - Hạnh phúc</p>
+                <p class="font-mono text-mono-sm text-light-primary mt-2">Số: 142/GP-PCCC-LA · Bản ký số hợp lệ</p>
+                <h2 id="pdfPageTitle" class="font-headline text-title-lg text-light-on-surface mt-1">GIẤY PHÉP ĐỦ ĐIỀU KIỆN PCCC &amp; MÔI TRƯỜNG XƯỞNG</h2>
+              </div>
+
+              <div id="pdfPageBody" class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm p-3.5 rounded bg-light-surface-container-low border border-light-outline-variant">
+                  <div>
+                    <span class="font-label text-label-sm text-light-on-surface-variant">Đơn vị sở hữu:</span>
+                    <p class="font-semibold">Công ty TNHH D2D Factory — Xưởng Xanh</p>
+                  </div>
+                  <div>
+                    <span class="font-label text-label-sm text-light-on-surface-variant">Địa điểm kiểm định:</span>
+                    <p class="font-semibold">Lô B4, KCN Long An (2.400 m²)</p>
+                  </div>
+                  <div>
+                    <span class="font-label text-label-sm text-light-on-surface-variant">Ngày cấp / Hiệu lực:</span>
+                    <p class="font-semibold tabular-nums">08/01/2026 – 08/01/2027</p>
+                  </div>
+                  <div>
+                    <span class="font-label text-label-sm text-light-on-surface-variant">Hạng mục thẩm duyệt:</span>
+                    <p class="font-semibold">Hệ thống PCCC &amp; Xử lý nước thải</p>
+                  </div>
+                </div>
+
+                <p class="text-pretty">
+                  Căn cứ kết quả kiểm tra thực tế hệ thống báo cháy tự động, họng nước chữa cháy vách tường, bình chữa cháy tại Xưởng May A, Xưởng May B và khu vực kho nguyên phụ liệu, cơ quan chức năng xác nhận cơ sở đủ điều kiện an toàn vận hành sản xuất năm 2026.
+                </p>
+
+                <div class="mt-2 p-3.5 rounded border border-card-leave-border bg-card-leave-bg flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-success text-[22px]" aria-hidden="true">verified</span>
+                    <div>
+                      <p class="font-label text-label-sm text-success">CHỮ KÝ SỐ HỢP LỆ · SHA-256</p>
+                      <p class="font-body text-body-sm text-light-on-surface">Lê Hoàng Nam (Giám đốc) · 08/01/2026 11:00:12</p>
+                    </div>
+                  </div>
+                  <span class="font-mono text-mono-sm text-success">Trang 1/4</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Image Preview Area (Hidden by default) -->
+          <div id="imgPreviewPane" class="bg-light-surface-container p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-md" hidden>
+            <div class="rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAK9tUom51bM5ZlJYdol2M-7ELlTPybYaBJYvKB7oZDTMtxtbof1tFza7u0TaWksbB1wkAvNMZ-tMgcZAueAgGblLuJzx6b56Yskt0I0hD6cbEfkRKcZ-LTFCmGpIZQJw87dVnqaKCzFhTgpH6cyQw95RsCYj384YGEwZweeUrskDrAJKj9z3k7KJN0a2bgTys523vJgq0EPiFR75N3q4cFZGO3D26C8LCBxkIUjCCG4JuS6TitEzpXTSZL5uNuBCKh2Q" alt="Ảnh chụp hiện trường trạm thiết bị PCCC và lối thoát hiểm tại Xưởng Xanh" class="w-full max-h-[460px] object-cover">
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm px-3 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-body text-body-sm font-semibold text-light-on-surface">Ảnh hiện trường kiểm tra PCCC — Xưởng May A &amp; B</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">IMG_20261210_PCCC_XuongXanh.jpg · 1920 × 1080 px · 1.8 MB</span>
+              </div>
+              <button id="downloadImgBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-light-tertiary/40 bg-light-surface-container-lowest text-light-tertiary hover:bg-light-tertiary-container font-label text-label-sm transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+                <span>Tải ảnh gốc (.JPG)</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right 4 Cols: Metadata, Download Actions & Version History -->
+        <aside aria-label="Thông tin chi tiết và tải xuống hồ sơ" class="xl:col-span-4 flex flex-col gap-gutter-md">
+          <div class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-2 pb-gutter-sm border-b border-light-outline-variant">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface">HS-PL-004</span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-badge-urgent-bg text-badge-urgent-text font-label text-label-sm">Còn 25 ngày</span>
+            </div>
+
+            <div>
+              <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface text-balance">Giấy phép Đủ điều kiện PCCC &amp; Môi trường Xưởng</h1>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-1.5 text-pretty">
+                Hồ sơ thẩm duyệt phòng cháy chữa cháy và cam kết bảo vệ môi trường định kỳ tại phân xưởng chính Xưởng Xanh.
+              </p>
+            </div>
+
+            <dl class="grid grid-cols-2 gap-gutter-sm p-3.5 rounded bg-light-surface-container-low border border-light-outline-variant">
+              <div>
+                <dt class="font-label text-label-sm text-light-on-surface-variant">Phòng ban</dt>
+                <dd class="font-body text-body-sm font-semibold text-light-on-surface mt-0.5">Hợp đồng &amp; Pháp lý</dd>
+              </div>
+              <div>
+                <dt class="font-label text-label-sm text-light-on-surface-variant">Phụ trách</dt>
+                <dd class="font-body text-body-sm font-semibold text-light-on-surface mt-0.5">Lê Hoàng Nam</dd>
+              </div>
+              <div>
+                <dt class="font-label text-label-sm text-light-on-surface-variant">Ngày hết hạn</dt>
+                <dd class="font-body text-body-sm font-semibold text-badge-urgent-text mt-0.5 tabular-nums">08/01/2027</dd>
+              </div>
+              <div>
+                <dt class="font-label text-label-sm text-light-on-surface-variant">Nhắc trước</dt>
+                <dd class="font-body text-body-sm font-semibold text-light-on-surface mt-0.5 tabular-nums">30 ngày</dd>
+              </div>
+              <div>
+                <dt class="font-label text-label-sm text-light-on-surface-variant">Tệp gốc</dt>
+                <dd class="font-mono text-mono-sm text-light-on-surface mt-0.5">PDF · 2.4 MB</dd>
+              </div>
+              <div>
+                <dt class="font-label text-label-sm text-light-on-surface-variant">Đính kèm</dt>
+                <dd class="font-mono text-mono-sm text-light-on-surface mt-0.5">1 PDF + 1 JPG</dd>
+              </div>
+            </dl>
+
+            <!-- Primary Download Actions -->
+            <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+              <button id="downloadOriginalBtn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-navy-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-tertiary font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                <span>Tải xuống hồ sơ gốc (.PDF)</span>
+              </button>
+
+              <button id="switchToImageBtn" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container font-label text-label-sm transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_library</span>
+                <span>Xem ảnh hiện trường đính kèm</span>
+              </button>
+            </div>
+
+            <!-- Version & Audit Trail -->
+            <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+              <p class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Lịch sử phiên bản &amp; Tải xuống</p>
+              <ol class="flex flex-col gap-gutter-sm border-l-2 border-light-outline-variant pl-3.5">
+                <li class="flex flex-col gap-0.5">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">10/12/2026 14:30 · Hệ thống Nhắc hạn</span>
+                  <span class="font-body text-body-sm text-light-on-surface">Kích hoạt nhắc hạn 30 ngày trước ngày 08/01/2027</span>
+                </li>
+                <li class="flex flex-col gap-0.5">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">08/01/2026 11:00 · Lê Hoàng Nam</span>
+                  <span class="font-body text-body-sm text-light-on-surface">Tải lên bản gốc PDF ký số (v2.1 · 2.4 MB)</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </aside>
+
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const tabPdfBtn = document.getElementById("tabPdfBtn");
+      const tabImgBtn = document.getElementById("tabImgBtn");
+      const pdfPreviewPane = document.getElementById("pdfPreviewPane");
+      const imgPreviewPane = document.getElementById("imgPreviewPane");
+      const pdfControlsBar = document.getElementById("pdfControlsBar");
+      const downloadToast = document.getElementById("downloadToast");
+      const downloadToastText = document.getElementById("downloadToastText");
+
+      const pages = [
+        {
+          title: "GIẤY PHÉP ĐỦ ĐIỀU KIỆN PCCC & MÔI TRƯỜNG XƯỞNG",
+          body: document.getElementById("pdfPageBody").innerHTML
+        },
+        {
+          title: "PHỤ LỤC I: DANH MỤC THIẾT BỊ PCCC ĐÃ NGHIỆM THU",
+          body: '<p class="font-body text-body-md text-light-on-surface">Bao gồm 24 bình chữa cháy bột ABC 8kg, 12 bình khí CO2 MT5, 6 họng nước chữa cháy vách tường và hệ thống đèn exit chỉ dẫn thoát hiểm tại Xưởng May A, Xưởng May B và Kho thành phẩm.</p><div class="p-3.5 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm">Kết quả kiểm tra áp suất đường ống: 0.65 MPa · Đạt chuẩn TCVN 3890:2023</div>'
+        },
+        {
+          title: "PHỤ LỤC II: CAM KẾT BẢO VỆ MÔI TRƯỜNG & XỬ LÝ NƯỚC THẢI",
+          body: '<p class="font-body text-body-md text-light-on-surface">Lưu lượng xả thải trung bình 18 m³/ngày đêm, qua hệ thống xử lý đạt QCVN 40:2011/BTNMT cột A trước khi đấu nối vào hệ thống thu gom tập trung của KCN Long An.</p>'
+        },
+        {
+          title: "TRANG XÁC NHẬN KÝ SỐ & DẤU PHÁP LÝ DOANH NGHIỆP",
+          body: '<p class="font-body text-body-md text-light-on-surface">Văn bản được số hóa và lưu trữ nguyên vẹn bản gốc trên Cloudflare R2 / D1 của hệ thống D2D Factory. Mọi chỉnh sửa đều được ghi nhận nhật ký phiên bản.</p>'
+        }
+      ];
+
+      let currentPage = 1;
+      let currentZoom = 100;
+
+      function updatePdfView() {
+        document.getElementById("pageIndicator").textContent = "Trang " + currentPage + " / " + pages.length;
+        document.getElementById("pdfPageTitle").textContent = pages[currentPage - 1].title;
+        document.getElementById("pdfPageBody").innerHTML = pages[currentPage - 1].body;
+      }
+
+      function showPdfTab() {
+        pdfPreviewPane.hidden = false;
+        imgPreviewPane.hidden = true;
+        pdfControlsBar.hidden = false;
+        tabPdfBtn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change";
+        tabImgBtn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change";
+        tabPdfBtn.setAttribute("aria-selected", "true");
+        tabImgBtn.setAttribute("aria-selected", "false");
+      }
+
+      function showImgTab() {
+        pdfPreviewPane.hidden = true;
+        imgPreviewPane.hidden = false;
+        pdfControlsBar.hidden = true;
+        tabImgBtn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change";
+        tabPdfBtn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change";
+        tabImgBtn.setAttribute("aria-selected", "true");
+        tabPdfBtn.setAttribute("aria-selected", "false");
+      }
+
+      tabPdfBtn.addEventListener("click", showPdfTab);
+      tabImgBtn.addEventListener("click", showImgTab);
+      document.getElementById("switchToImageBtn").addEventListener("click", showImgTab);
+
+      document.getElementById("prevPageBtn").addEventListener("click", function () {
+        if (currentPage > 1) { currentPage--; updatePdfView(); }
+      });
+      document.getElementById("nextPageBtn").addEventListener("click", function () {
+        if (currentPage < pages.length) { currentPage++; updatePdfView(); }
+      });
+
+      document.getElementById("zoomOutBtn").addEventListener("click", function () {
+        if (currentZoom > 80) {
+          currentZoom -= 10;
+          document.getElementById("zoomLabel").textContent = currentZoom + "%";
+          document.getElementById("pdfSheet").style.transform = "scale(" + (currentZoom / 100) + ")";
+        }
+      });
+      document.getElementById("zoomInBtn").addEventListener("click", function () {
+        if (currentZoom < 120) {
+          currentZoom += 10;
+          document.getElementById("zoomLabel").textContent = currentZoom + "%";
+          document.getElementById("pdfSheet").style.transform = "scale(" + (currentZoom / 100) + ")";
+        }
+      });
+
+      function triggerDownloadNotice(fileLabel) {
+        downloadToastText.textContent = "Đang tải xuống hồ sơ gốc: " + fileLabel;
+        downloadToast.hidden = false;
+      }
+
+      document.getElementById("headerDownloadBtn").addEventListener("click", function () {
+        triggerDownloadNotice("HS-PL-004_GiayPhepPCCC_2026_KySo.pdf (2.4 MB)");
+      });
+      document.getElementById("downloadOriginalBtn").addEventListener("click", function () {
+        triggerDownloadNotice("HS-PL-004_GiayPhepPCCC_2026_KySo.pdf (2.4 MB)");
+      });
+      document.getElementById("downloadImgBtn").addEventListener("click", function () {
+        triggerDownloadNotice("IMG_20261210_PCCC_XuongXanh.jpg (1.8 MB)");
+      });
+      document.getElementById("closeToastBtn").addEventListener("click", function () {
+        downloadToast.hidden = true;
+      });
+    })();
+  </script>
+
+
+</body></html>
