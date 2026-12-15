@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AppPage, ArchiveDocument, DepartmentName } from '../types/documents';
 import { computeMatchScore, searchDocsInList } from '../utils/searchDocs';
+import { AddDocumentDraft, AttachedFileInfo, formatFileSize } from './AddDocumentModal';
 
 interface ArchiveViewProps {
   documents: ArchiveDocument[];
@@ -8,11 +9,9 @@ interface ArchiveViewProps {
   onSearchChange: (q: string) => void;
   statusFilter: 'all' | 'expiring' | 'valid';
   onStatusFilterChange: (s: 'all' | 'expiring' | 'valid') => void;
-  onAddDocument: (doc: ArchiveDocument) => void;
   onRenewDocument: (id: string) => void;
   onNavigate: (page: AppPage) => void;
-  addModalOpen: boolean;
-  onCloseAddModal: () => void;
+  onOpenAddModal: (draft?: AddDocumentDraft) => void;
   focusedDocId?: string | null;
   onOpenDetail: (doc: ArchiveDocument) => void;
 }
@@ -23,11 +22,9 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({
   onSearchChange,
   statusFilter,
   onStatusFilterChange,
-  onAddDocument,
   onRenewDocument,
   onNavigate,
-  addModalOpen,
-  onCloseAddModal,
+  onOpenAddModal,
   focusedDocId,
   onOpenDetail,
 }) => {
@@ -38,14 +35,6 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({
   );
   const [isDragging, setIsDragging] = useState(false);
   const [tableSearchOpen, setTableSearchOpen] = useState(false);
-
-  // Modal form state
-  const [newCode, setNewCode] = useState('');
-  const [newDept, setNewDept] = useState<DepartmentName>('Nhân sự & ATLĐ');
-  const [newTitle, setNewTitle] = useState('');
-  const [newExpiry, setNewExpiry] = useState('15/06/2027');
-  const [newRemind, setNewRemind] = useState('30');
-  const [newFileName, setNewFileName] = useState<string | null>(null);
 
   const quickInputRef = useRef<HTMLInputElement>(null);
   const tableSearchRef = useRef<HTMLDivElement>(null);
@@ -96,64 +85,20 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({
 
   const handleQuickFiles = (files: FileList | null) => {
     if (!files || files.length === 0) return;
-    const list = Array.from(files);
-    list.forEach((file, idx) => {
-      const code = `HS-UP-${String(documents.length + idx + 1).padStart(3, '0')}`;
-      const newDoc: ArchiveDocument = {
-        id: code,
-        title: file.name.replace(/\.[^.]+$/, ''),
-        subtitle: `Tệp vừa tải lên (${Math.max(1, Math.round(file.size / 1024))} KB) · Nhắc trước 30 ngày`,
-        dept: quickUploadDept,
-        expiry: '14/12/2027',
-        status: 'valid',
-        statusLabel: 'Đang hiệu lực',
-        metric: 'Tệp đính kèm mới',
-        sensitive: false,
-        remindDays: '30',
-        summary: `Hồ sơ ${file.name} được tải lên trực tiếp vào kho lưu trữ phòng ${quickUploadDept}.`,
-        audit: [
-          {
-            time: '14/12/2026 17:33',
-            actor: 'Nhân sự (HR)',
-            action: `Tải lên tệp ${file.name}`,
-          },
-        ],
-      };
-      onAddDocument(newDoc);
-      setSelectedDocId(code);
+    const picked: AttachedFileInfo[] = Array.from(files).map((file) => ({
+      name: file.name,
+      size: formatFileSize(file.size),
+    }));
+    const suggestedTitle = picked[0].name.replace(/\.[^.]+$/, '');
+    setQuickUploadStatus(
+      `Đã chọn ${picked.length} tệp (${picked[0].name}). Đang mở form nhập thông tin...`
+    );
+    onOpenAddModal({
+      dept: quickUploadDept,
+      code: `HS-UP-${String(documents.length + 1).padStart(3, '0')}`,
+      title: suggestedTitle,
+      files: picked,
     });
-    setQuickUploadStatus(`Đã tải lên ${list.length} tệp vào ${quickUploadDept}.`);
-  };
-
-  const handleModalSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const code = newCode.trim() || `HS-NEW-${String(documents.length + 1).padStart(2, '0')}`;
-    const doc: ArchiveDocument = {
-      id: code,
-      title: newTitle.trim(),
-      subtitle: `${newFileName ? `${newFileName} · ` : 'Hồ sơ mới tải lên · '}Nhắc trước ${newRemind} ngày`,
-      dept: newDept,
-      expiry: newExpiry.trim() || '15/06/2027',
-      status: 'valid',
-      statusLabel: 'Đang hiệu lực',
-      metric: 'Vừa cập nhật',
-      sensitive: false,
-      remindDays: newRemind,
-      summary: `Hồ sơ mới được thêm vào kho lưu trữ phòng ${newDept} với chế độ nhắc hạn tự động.`,
-      audit: [
-        {
-          time: '14/12/2026 17:15',
-          actor: 'Người dùng hiện tại',
-          action: 'Tải lên hồ sơ mới',
-        },
-      ],
-    };
-    onAddDocument(doc);
-    setSelectedDocId(code);
-    setNewCode('');
-    setNewTitle('');
-    setNewFileName(null);
-    onCloseAddModal();
   };
 
   return (
@@ -343,7 +288,10 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({
               type="file"
               multiple
               accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"
-              onChange={(e) => handleQuickFiles(e.target.files)}
+              onChange={(e) => {
+                handleQuickFiles(e.target.files);
+                e.target.value = '';
+              }}
               className="sr-only"
             />
           </label>
@@ -699,139 +647,6 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({
           )}
         </aside>
       </section>
-
-      {/* Add / Renew Modal */}
-      {addModalOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-deepest/60"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="addModalTitle"
-        >
-          <div className="w-full max-w-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col gap-4">
-            <div className="flex items-center justify-between">
-              <h2 id="addModalTitle" className="font-headline text-headline-md text-light-on-surface">
-                Thêm mới &amp; Gia hạn hồ sơ
-              </h2>
-              <button
-                type="button"
-                onClick={onCloseAddModal}
-                aria-label="Đóng hộp thoại"
-                className="p-1.5 rounded hover:bg-light-surface-container cursor-pointer"
-              >
-                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-                  close
-                </span>
-              </button>
-            </div>
-            <form onSubmit={handleModalSubmit} className="flex flex-col gap-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <label className="flex flex-col gap-1">
-                  <span className="font-label text-label-sm text-light-on-surface-variant">
-                    Mã tham chiếu
-                  </span>
-                  <input
-                    type="text"
-                    required
-                    value={newCode}
-                    onChange={(e) => setNewCode(e.target.value)}
-                    placeholder="VD: HS-PL-019"
-                    className="px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md font-mono"
-                  />
-                </label>
-                <label className="flex flex-col gap-1">
-                  <span className="font-label text-label-sm text-light-on-surface-variant">
-                    Phòng ban
-                  </span>
-                  <select
-                    value={newDept}
-                    onChange={(e) => setNewDept(e.target.value as DepartmentName)}
-                    className="px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md"
-                  >
-                    <option value="Nhân sự & ATLĐ">Nhân sự &amp; ATLĐ</option>
-                    <option value="Hợp đồng & Pháp lý">Hợp đồng &amp; Pháp lý</option>
-                    <option value="Khách hàng & Đơn hàng">Khách hàng &amp; Đơn hàng</option>
-                    <option value="QC & Kiểm định">QC &amp; Kiểm định</option>
-                  </select>
-                </label>
-              </div>
-              <label className="flex flex-col gap-1">
-                <span className="font-label text-label-sm text-light-on-surface-variant">
-                  Tên hồ sơ / Chứng từ
-                </span>
-                <input
-                  type="text"
-                  required
-                  value={newTitle}
-                  onChange={(e) => setNewTitle(e.target.value)}
-                  placeholder="VD: Giấy phép môi trường xưởng nhuộm"
-                  className="px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md"
-                />
-              </label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <label className="flex flex-col gap-1">
-                  <span className="font-label text-label-sm text-light-on-surface-variant">
-                    Ngày hết hạn
-                  </span>
-                  <input
-                    type="text"
-                    required
-                    value={newExpiry}
-                    onChange={(e) => setNewExpiry(e.target.value)}
-                    className="px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md tabular-nums"
-                  />
-                </label>
-                <label className="flex flex-col gap-1">
-                  <span className="font-label text-label-sm text-light-on-surface-variant">
-                    Nhắc trước kỳ hạn
-                  </span>
-                  <select
-                    value={newRemind}
-                    onChange={(e) => setNewRemind(e.target.value)}
-                    className="px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md"
-                  >
-                    <option value="7">Nhắc trước 7 ngày</option>
-                    <option value="15">Nhắc trước 15 ngày</option>
-                    <option value="30">Nhắc trước 30 ngày (Mặc định)</option>
-                    <option value="60">Nhắc trước 60 ngày</option>
-                  </select>
-                </label>
-              </div>
-              <label className="flex flex-col gap-1">
-                <span className="font-label text-label-sm text-light-on-surface-variant">
-                  Tệp đính kèm (PDF, DOCX, JPG/PNG)
-                </span>
-                <div className="flex items-center gap-2 p-3 rounded-lg border-2 border-dashed border-light-outline-variant bg-light-surface-container-low">
-                  <span className="material-symbols-outlined text-light-tertiary text-[22px]" aria-hidden="true">
-                    upload_file
-                  </span>
-                  <input
-                    type="file"
-                    accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"
-                    onChange={(e) => setNewFileName(e.target.files?.[0]?.name || null)}
-                    className="text-body-sm text-light-on-surface file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:bg-light-tertiary-container file:text-light-on-tertiary-container file:font-label file:text-label-sm cursor-pointer"
-                  />
-                </div>
-              </label>
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-light-outline-variant">
-                <button
-                  type="button"
-                  onClick={onCloseAddModal}
-                  className="px-4 py-2 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container font-label text-label-lg cursor-pointer"
-                >
-                  Hủy
-                </button>
-                <button
-                  type="submit"
-                  className="px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-navy-glow font-label text-label-lg cursor-pointer"
-                >
-                  Lưu hồ sơ
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
     </main>
   );
 };

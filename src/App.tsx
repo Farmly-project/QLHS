@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { AddDocumentDraft, AddDocumentModal } from './components/AddDocumentModal';
 import { AppShell } from './components/AppShell';
 import { ArchiveView } from './components/ArchiveView';
 import { DepartmentFolderView } from './components/DepartmentFolderView';
@@ -19,6 +20,7 @@ import {
   AppPage,
   ArchiveDocument,
   ComplianceItem,
+  DepartmentName,
   RecentUploadItem,
 } from './types/documents';
 import { searchAllDocuments, SearchSuggestionItem } from './utils/searchDocs';
@@ -87,6 +89,9 @@ export default function App() {
   const [recentUploads, setRecentUploads] = useState<RecentUploadItem[]>(initial.recentUploads);
 
   const [addModalOpen, setAddModalOpen] = useState(false);
+  const [addModalDraft, setAddModalDraft] = useState<AddDocumentDraft>({
+    dept: 'Nhân sự & ATLĐ',
+  });
 
   useEffect(() => {
     try {
@@ -137,13 +142,28 @@ export default function App() {
     setSearchQuery(item.targetPage === 'expiry' ? item.id : '');
   };
 
+  const pageToDefaultDept = (page: AppPage): DepartmentName => {
+    if (page === 'hr-safety') return 'Nhân sự & ATLĐ';
+    if (page === 'legal') return 'Hợp đồng & Pháp lý';
+    if (page === 'customer-orders') return 'Khách hàng & Đơn hàng';
+    if (page === 'qc-inspection') return 'QC & Kiểm định';
+    return 'Nhân sự & ATLĐ';
+  };
+
+  const openAddModalWithDraft = (draft?: AddDocumentDraft) => {
+    setAddModalDraft(
+      draft || {
+        dept: pageToDefaultDept(activePage),
+      }
+    );
+    setAddModalOpen(true);
+  };
+
   const handlePrimaryHeaderAction = () => {
     if (activePage === 'upload') {
       handleNavigate('archive');
-    } else if (activePage === 'expiry') {
-      handleNavigate('upload');
     } else {
-      setAddModalOpen(true);
+      openAddModalWithDraft();
     }
   };
 
@@ -162,6 +182,18 @@ export default function App() {
   const handleAddDocument = (doc: ArchiveDocument) => {
     setArchiveDocs((prev) => [doc, ...prev]);
     appendToDeptFolder(doc);
+  };
+
+  const handleModalSubmit = (doc: ArchiveDocument, fileNames: string[]) => {
+    handleAddDocument(doc);
+    setFocusedDocId(doc.id);
+    if (fileNames.length > 0) {
+      setRecentUploads((prev) => [
+        { code: doc.id, fileName: fileNames[0], statusLabel: 'Vừa tải lên' },
+        ...prev,
+      ]);
+    }
+    setAddModalOpen(false);
   };
 
   const handleUploadSubmit = (doc: ArchiveDocument, fileName: string) => {
@@ -350,11 +382,9 @@ export default function App() {
           onSearchChange={setSearchQuery}
           statusFilter={archiveStatusFilter}
           onStatusFilterChange={setArchiveStatusFilter}
-          onAddDocument={handleAddDocument}
           onRenewDocument={handleRenewArchiveDoc}
           onNavigate={handleNavigate}
-          addModalOpen={addModalOpen}
-          onCloseAddModal={() => setAddModalOpen(false)}
+          onOpenAddModal={openAddModalWithDraft}
           focusedDocId={focusedDocId}
           onOpenDetail={(doc) => openDocumentDetail(doc.id, 'archive')}
         />
@@ -385,10 +415,8 @@ export default function App() {
           documents={hrDocs}
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
-          onAddDocument={handleAddDocument}
           onRenewDocument={handleRenewArchiveDoc}
-          addModalOpen={addModalOpen}
-          onCloseAddModal={() => setAddModalOpen(false)}
+          onOpenAddModal={openAddModalWithDraft}
           focusedDocId={focusedDocId}
           onOpenDetail={(doc) => openDocumentDetail(doc.id, 'hr-safety')}
         />
@@ -400,10 +428,8 @@ export default function App() {
           documents={legalDocs}
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
-          onAddDocument={handleAddDocument}
           onRenewDocument={handleRenewArchiveDoc}
-          addModalOpen={addModalOpen}
-          onCloseAddModal={() => setAddModalOpen(false)}
+          onOpenAddModal={openAddModalWithDraft}
           focusedDocId={focusedDocId}
           onOpenDetail={(doc) => openDocumentDetail(doc.id, 'legal')}
         />
@@ -415,10 +441,8 @@ export default function App() {
           documents={orderDocs}
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
-          onAddDocument={handleAddDocument}
           onRenewDocument={handleRenewArchiveDoc}
-          addModalOpen={addModalOpen}
-          onCloseAddModal={() => setAddModalOpen(false)}
+          onOpenAddModal={openAddModalWithDraft}
           focusedDocId={focusedDocId}
           onOpenDetail={(doc) => openDocumentDetail(doc.id, 'customer-orders')}
         />
@@ -430,14 +454,20 @@ export default function App() {
           documents={qcDocs}
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
-          onAddDocument={handleAddDocument}
           onRenewDocument={handleRenewArchiveDoc}
-          addModalOpen={addModalOpen}
-          onCloseAddModal={() => setAddModalOpen(false)}
+          onOpenAddModal={openAddModalWithDraft}
           focusedDocId={focusedDocId}
           onOpenDetail={(doc) => openDocumentDetail(doc.id, 'qc-inspection')}
         />
       )}
+
+      <AddDocumentModal
+        open={addModalOpen}
+        draft={addModalDraft}
+        docCount={archiveDocs.length}
+        onClose={() => setAddModalOpen(false)}
+        onSubmit={handleModalSubmit}
+      />
     </AppShell>
   );
 }

@@ -63,6 +63,12 @@ export const UploadView: React.FC<UploadViewProps> = ({
       return { name: file.name, size: sizeStr };
     });
     setQueuedFiles((prev) => [...prev, ...added]);
+    if (
+      !docTitle.trim() ||
+      docTitle === 'Chứng nhận huấn luyện ATLĐ Tổ May A - Đợt 2'
+    ) {
+      setDocTitle(added[0].name.replace(/\.[^.]+$/, ''));
+    }
     setUploadSuccess(false);
   };
 

@@ -1,16 +1,15 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArchiveDocument, FolderPageConfig } from '../types/documents';
 import { computeMatchScore, searchDocsInList } from '../utils/searchDocs';
+import { AddDocumentDraft, AttachedFileInfo, formatFileSize } from './AddDocumentModal';
 
 interface DepartmentFolderViewProps {
   config: FolderPageConfig;
   documents: ArchiveDocument[];
   searchQuery: string;
   onSearchChange: (q: string) => void;
-  onAddDocument: (doc: ArchiveDocument) => void;
   onRenewDocument: (id: string) => void;
-  addModalOpen: boolean;
-  onCloseAddModal: () => void;
+  onOpenAddModal: (draft?: AddDocumentDraft) => void;
   focusedDocId?: string | null;
   onOpenDetail: (doc: ArchiveDocument) => void;
 }
@@ -20,10 +19,8 @@ export const DepartmentFolderView: React.FC<DepartmentFolderViewProps> = ({
   documents,
   searchQuery,
   onSearchChange,
-  onAddDocument,
   onRenewDocument,
-  addModalOpen,
-  onCloseAddModal,
+  onOpenAddModal,
   focusedDocId,
   onOpenDetail,
 }) => {
@@ -41,14 +38,6 @@ export const DepartmentFolderView: React.FC<DepartmentFolderViewProps> = ({
   );
   const [isDragging, setIsDragging] = useState(false);
   const quickInputRef = useRef<HTMLInputElement>(null);
-
-  // Modal state
-  const [newCode, setNewCode] = useState('');
-  const [newGroup, setNewGroup] = useState(config.subfolders[0]?.subfolderValue || '');
-  const [newTitle, setNewTitle] = useState('');
-  const [newExpiry, setNewExpiry] = useState(config.modalExpiryDefault);
-  const [newRemind, setNewRemind] = useState('30');
-
   const tableSearchRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -60,8 +49,6 @@ export const DepartmentFolderView: React.FC<DepartmentFolderViewProps> = ({
     setQuickUploadStatus(
       `Kéo thả tệp vào đây hoặc nhấn để chọn (PDF, DOCX, JPG/PNG · Lưu vào ${config.department})`
     );
-    setNewGroup(defaultGroup);
-    setNewExpiry(config.modalExpiryDefault);
   }, [config.page]);
 
   useEffect(() => {
@@ -126,65 +113,23 @@ export const DepartmentFolderView: React.FC<DepartmentFolderViewProps> = ({
     };
     const prefix = prefixMap[config.page] || 'HS-UP';
     const targetGroup = quickUploadGroup || config.subfolders[0]?.subfolderValue || config.department;
-    const list = Array.from(files);
+    const picked: AttachedFileInfo[] = Array.from(files).map((file) => ({
+      name: file.name,
+      size: formatFileSize(file.size),
+    }));
+    const suggestedTitle = picked[0].name.replace(/\.[^.]+$/, '');
 
-    list.forEach((file, idx) => {
-      const code = `${prefix}-UP-${String(documents.length + idx + 1).padStart(2, '0')}`;
-      const newDoc: ArchiveDocument = {
-        id: code,
-        title: file.name.replace(/\.[^.]+$/, ''),
-        subtitle: `Tệp vừa tải lên (${Math.max(1, Math.round(file.size / 1024))} KB) · ${targetGroup}`,
-        dept: config.department,
-        group: targetGroup,
-        expiry: config.modalExpiryDefault,
-        status: 'valid',
-        statusLabel: 'Đang hiệu lực',
-        metric: 'Tệp đính kèm mới',
-        sensitive: false,
-        remindDays: '30',
-        summary: `Hồ sơ ${file.name} được tải lên trực tiếp vào ${config.department} (${targetGroup}).`,
-        audit: [
-          {
-            time: '14/12/2026 17:45',
-            actor: 'Quản trị kho hồ sơ',
-            action: `Tải lên tệp ${file.name} vào nhóm ${targetGroup}`,
-          },
-        ],
-      };
-      onAddDocument(newDoc);
-      setSelectedDocId(code);
-    });
-    setQuickUploadStatus(`Đã tải lên ${list.length} tệp vào ${config.department} · ${targetGroup}.`);
-  };
-
-  const handleModalSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const code = newCode.trim() || `${config.department.slice(0, 2).toUpperCase()}-NEW`;
-    const newDoc: ArchiveDocument = {
-      id: code,
-      title: newTitle.trim(),
-      subtitle: `Hồ sơ mới · ${newGroup}`,
+    setQuickUploadStatus(
+      `Đã chọn ${picked.length} tệp (${picked[0].name}). Đang mở form nhập thông tin...`
+    );
+    onOpenAddModal({
       dept: config.department,
-      group: newGroup,
-      expiry: newExpiry.trim() || config.modalExpiryDefault,
-      status: 'valid',
-      statusLabel: 'Đang hiệu lực',
-      metric: 'Vừa cập nhật',
-      remindDays: newRemind,
-      summary: `Tài liệu mới được lưu vào thư mục ${newGroup} (${config.department}) với cấu hình nhắc trước ${newRemind} ngày.`,
-      audit: [
-        {
-          time: '14/12/2026 17:20',
-          actor: 'Quản trị kho hồ sơ',
-          action: `Thêm mới hồ sơ ${code}`,
-        },
-      ],
-    };
-    onAddDocument(newDoc);
-    setSelectedDocId(code);
-    setNewCode('');
-    setNewTitle('');
-    onCloseAddModal();
+      group: targetGroup,
+      code: `${prefix}-UP-${String(documents.length + 1).padStart(2, '0')}`,
+      title: suggestedTitle,
+      expiry: config.modalExpiryDefault,
+      files: picked,
+    });
   };
 
   return (
@@ -327,7 +272,10 @@ export const DepartmentFolderView: React.FC<DepartmentFolderViewProps> = ({
               type="file"
               multiple
               accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"
-              onChange={(e) => handleQuickFiles(e.target.files)}
+              onChange={(e) => {
+                handleQuickFiles(e.target.files);
+                e.target.value = '';
+              }}
               className="sr-only"
             />
           </label>
@@ -702,127 +650,6 @@ export const DepartmentFolderView: React.FC<DepartmentFolderViewProps> = ({
           )}
         </aside>
       </section>
-
-      {/* Add Document Modal */}
-      {addModalOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-deepest/60"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="folderAddModalTitle"
-        >
-          <div className="w-full max-w-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col gap-4">
-            <div className="flex items-center justify-between">
-              <h2
-                id="folderAddModalTitle"
-                className="font-headline text-headline-md text-light-on-surface"
-              >
-                {config.modalTitle}
-              </h2>
-              <button
-                type="button"
-                onClick={onCloseAddModal}
-                aria-label="Đóng hộp thoại"
-                className="p-1.5 rounded hover:bg-light-surface-container cursor-pointer"
-              >
-                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-                  close
-                </span>
-              </button>
-            </div>
-            <form onSubmit={handleModalSubmit} className="flex flex-col gap-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <label className="flex flex-col gap-1">
-                  <span className="font-label text-label-sm text-light-on-surface-variant">
-                    Mã hồ sơ
-                  </span>
-                  <input
-                    type="text"
-                    required
-                    value={newCode}
-                    onChange={(e) => setNewCode(e.target.value)}
-                    placeholder={config.modalCodePlaceholder}
-                    className="px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md font-mono"
-                  />
-                </label>
-                <label className="flex flex-col gap-1">
-                  <span className="font-label text-label-sm text-light-on-surface-variant">
-                    Phân nhóm
-                  </span>
-                  <select
-                    value={newGroup}
-                    onChange={(e) => setNewGroup(e.target.value)}
-                    className="px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md"
-                  >
-                    {config.subfolders.map((sf) => (
-                      <option key={sf.id} value={sf.subfolderValue}>
-                        {sf.subfolderValue}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              </div>
-              <label className="flex flex-col gap-1">
-                <span className="font-label text-label-sm text-light-on-surface-variant">
-                  {config.modalTitleLabel}
-                </span>
-                <input
-                  type="text"
-                  required
-                  value={newTitle}
-                  onChange={(e) => setNewTitle(e.target.value)}
-                  placeholder={config.modalTitlePlaceholder}
-                  className="px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md"
-                />
-              </label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <label className="flex flex-col gap-1">
-                  <span className="font-label text-label-sm text-light-on-surface-variant">
-                    {config.modalExpiryLabel}
-                  </span>
-                  <input
-                    type="text"
-                    required
-                    value={newExpiry}
-                    onChange={(e) => setNewExpiry(e.target.value)}
-                    className="px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md tabular-nums"
-                  />
-                </label>
-                <label className="flex flex-col gap-1">
-                  <span className="font-label text-label-sm text-light-on-surface-variant">
-                    Nhắc trước kỳ hạn
-                  </span>
-                  <select
-                    value={newRemind}
-                    onChange={(e) => setNewRemind(e.target.value)}
-                    className="px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md"
-                  >
-                    <option value="7">Nhắc trước 7 ngày</option>
-                    <option value="15">Nhắc trước 15 ngày</option>
-                    <option value="30">Nhắc trước 30 ngày (Mặc định)</option>
-                    <option value="60">Nhắc trước 60 ngày</option>
-                  </select>
-                </label>
-              </div>
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-light-outline-variant">
-                <button
-                  type="button"
-                  onClick={onCloseAddModal}
-                  className="px-4 py-2 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container font-label text-label-lg cursor-pointer"
-                >
-                  Hủy
-                </button>
-                <button
-                  type="submit"
-                  className="px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-navy-glow font-label text-label-lg cursor-pointer"
-                >
-                  Lưu vào thư mục
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
     </main>
   );
 };
